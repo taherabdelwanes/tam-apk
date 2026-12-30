@@ -1,0 +1,4447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X - Mart | نظام الموظفين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Tajawal:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff8f2;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --brand: #ea580c;
+      --brand-dark: #c2410c;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --wa: #16a34a;
+      --wa-soft: #f0fdf4;
+      --settle: #1d4ed8;
+      --settle-soft: #eff6ff;
+      --border: #fed7aa;
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(135deg, #431407 0%, #9a3412 52%, #c2410c 100%);
+      border-bottom: 1px solid rgba(253, 186, 116, 0.35);
+      box-shadow: 0 6px 22px rgba(124, 45, 18, 0.25);
+      padding: 12px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 106px;
+      overflow: visible;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      z-index: 2;
+    }
+    .brand-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding-top: 2px;
+      max-height: calc(100% - 10px);
+      animation: brandCenterFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes brandCenterFloat {
+      0%, 100% { transform: translate(-50%, -50%); }
+      50% { transform: translate(-50%, calc(-50% + 1px)); }
+    }
+    .brand-title.logo-tym {
+      position: relative;
+      min-width: 0;
+      font-size: clamp(1.38rem, 4.6vw, 1.98rem);
+      font-weight: 950;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+      line-height: 1.05;
+      padding: 3px 14px 5px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 251, 235, 0.08) 0%, rgba(245, 158, 11, 0.04) 100%);
+      border: 1px solid rgba(253, 224, 71, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.25);
+      color: transparent;
+    }
+    .brand-title.logo-tym::before {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 14%;
+      right: 14%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.92), #fffbeb, rgba(253, 224, 71, 0.92), transparent);
+      transform: scaleX(0.15);
+      opacity: 0.4;
+      animation: tymUnderlineReveal 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+    .brand-title.logo-tym::after {
+      content: "";
+      position: absolute;
+      inset: -20% 0;
+      width: 42%;
+      background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.12) 35%, rgba(255, 251, 235, 0.85) 50%, rgba(255, 255, 255, 0.12) 65%, transparent 100%);
+      transform: skewX(-22deg) translateX(-260%);
+      animation: tymProSheen 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+    .tym-char {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(160deg, #ffffff 0%, #fde68a 42%, #f59e0b 85%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 14px rgba(245, 158, 11, 0.25);
+      animation: tymProKerning 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-delay: calc(var(--i) * 0.08s);
+    }
+    @keyframes tymProKerning {
+      0% {
+        opacity: 0;
+        transform: translateY(7px) scale(0.96);
+        filter: blur(2px);
+      }
+      14% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+      76% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+      88% {
+        opacity: 0.88;
+        transform: translateY(-1px) scale(1.01);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    @keyframes tymUnderlineReveal {
+      0%, 10% { transform: scaleX(0.1); opacity: 0.25; }
+      28%, 74% { transform: scaleX(1); opacity: 0.95; }
+      92%, 100% { transform: scaleX(0.15); opacity: 0.3; }
+    }
+    @keyframes tymProSheen {
+      0%, 26% { transform: skewX(-22deg) translateX(-260%); opacity: 0; }
+      34% { opacity: 1; }
+      52% { transform: skewX(-22deg) translateX(360%); opacity: 0; }
+      100% { transform: skewX(-22deg) translateX(360%); opacity: 0; }
+    }
+    
+    @keyframes sunGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.45)) drop-shadow(0 0 18px rgba(253, 224, 71, 0.25));
+      }
+      50% {
+        filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.85)) drop-shadow(0 0 30px rgba(254, 249, 195, 0.65));
+      }
+    }
+    @keyframes xmartShine {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes xmartFloatAbs {
+      0%, 100% { transform: translate(-50%, -50%); }
+      50% { transform: translate(-50%, calc(-50% - 1.5px)); }
+    }
+      50% { transform: translateY(-1.5px); }
+    }
+    @keyframes xmartPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+    }
+    @keyframes xmartUnderline {
+      0%, 100% { transform: scaleX(0.35); opacity: 0.45; }
+      50% { transform: scaleX(1); opacity: 0.95; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-title, .brand-title::before, 
+      .brand-title { color: var(--brand); -webkit-text-fill-color: var(--brand); }
+    }
+    .sync-wrap {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      z-index: 2;
+    }
+    .directed-repeat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      max-width: 220px;
+      overflow: hidden;
+      margin-top: 2px;
+      user-select: none;
+      direction: ltr;
+    }
+    .app-subtitle-repeat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      max-width: 220px;
+      margin-top: 3px;
+      user-select: none;
+      direction: rtl;
+    }
+    .app-subtitle {
+      font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #fef9c3;
+      text-align: center;
+      line-height: 1.1;
+      white-space: nowrap;
+      filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.35));
+    }
+    @media (max-width: 600px) {
+      .app-subtitle {
+        font-size: 0.56rem;
+      }
+    }
+    .directed-by {
+      font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: lowercase;
+      background: linear-gradient(115deg, #fef9c3 0%, #fde047 26%, #fffbeb 50%, #f59e0b 74%, #fef08a 100%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.45));
+      direction: ltr;
+      unicode-bidi: isolate;
+      line-height: 1.1;
+      white-space: nowrap;
+      display: inline-block;
+      transform: none;
+      -webkit-mask-size: 260% 100%;
+      mask-size: 260% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, rgba(0,0,0,0.2) 55%, transparent 68%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 45%, rgba(0,0,0,0.2) 55%, transparent 68%);
+      animation: xmartShine 4.5s ease-in-out infinite, directedRevealSweep 5.6s ease-in-out infinite;
+    }
+    @keyframes directedRevealSweep {
+      0% {
+        -webkit-mask-position: 100% 0%;
+        mask-position: 100% 0%;
+        opacity: 0.15;
+      }
+      38% {
+        -webkit-mask-position: 0% 0%;
+        mask-position: 0% 0%;
+        opacity: 1;
+      }
+      56% {
+        -webkit-mask-position: 0% 0%;
+        mask-position: 0% 0%;
+        opacity: 1;
+      }
+      100% {
+        -webkit-mask-position: 100% 0%;
+        mask-position: 100% 0%;
+        opacity: 0.15;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .directed-by {
+        animation: none;
+        opacity: 1;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+    .sync-pill {
+      flex-shrink: 0;
+      font-size: 0.78rem; padding: 5px 12px 5px 8px; border-radius: 999px;
+      background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; white-space: nowrap;
+      direction: ltr; unicode-bidi: isolate; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.25s ease;
+      margin-left: 0;
+      margin-right: auto;
+      align-self: flex-start;
+    }
+    .sync-dot {
+      width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+      background: #6366f1; display: inline-block;
+    }
+    .sync-pill.local {
+      background: rgba(67, 20, 7, 0.72); color: #ffedd5; border-color: rgba(253, 186, 116, 0.5);
+    }
+    .sync-pill.local .sync-dot {
+      background: #090d16; box-shadow: inset 0 0 0 2px #cbd5e1;
+    }
+    .sync-pill.ok {
+      background: #ecfdf5; color: #065f46; border-color: #34d399;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+    .sync-pill.ok .sync-dot {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981, 0 0 16px #34d399;
+      animation: syncBulbGlow 1.8s ease-in-out infinite;
+    }
+    .sync-pill.warn { background: #fef3c7; color: var(--warn); border-color: #fcd34d; }
+    .sync-pill.warn .sync-dot { background: #d97706; }
+    .sync-pill.err { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .sync-pill.err .sync-dot { background: #dc2626; }
+    @keyframes syncBulbGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 7px #10b981, 0 0 14px #34d399; }
+      50% { transform: scale(1.22); box-shadow: 0 0 11px #34d399, 0 0 22px #6ee7b7; }
+    }
+
+    .menu-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid rgba(255, 237, 213, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff7ed;
+      font-size: 1.25rem; cursor: pointer; display: grid; place-items: center;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .menu-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .menu-wrap { position: relative; }
+    .dropdown {
+      display: none; position: absolute; top: 48px; right: 0; min-width: 220px;
+      background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.22); overflow: visible; z-index: 999;
+    }
+    .dropdown.open { display: block; }
+    .dropdown button {
+      width: 100%; border: 0; background: transparent; color: var(--ink); padding: 12px 14px;
+      text-align: right; font-size: 0.92rem; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .dropdown button:hover { background: #f8fafc; }
+    .menu-submenu-wrap { border-bottom: 1px solid #f1f5f9; }
+    .menu-submenu-toggle {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+    .menu-submenu-list {
+      display: none;
+      background: #fffaf5;
+      border-top: 1px solid #f1f5f9;
+    }
+    .menu-submenu-list.open { display: block; }
+    .menu-submenu-list button {
+      padding: 10px 26px 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .menu-submenu-list button:hover { background: #ffedd5; }
+
+    main { max-width: 1050px; margin: 18px auto; padding: 0 14px 40px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1rem; }
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+      margin-bottom: 12px;
+    }
+    .section-head-row h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+    .cat-filter-wrap { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+    .cat-filter-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff7ed; color: #431407;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .cat-filter-btn:hover { background: #ffedd5; }
+    .cat-filter-menu {
+      display: none; position: absolute; top: calc(100% + 6px); left: 0;
+      min-width: 190px; max-height: 260px; overflow: auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.14); z-index: 45; padding: 4px 0;
+    }
+    .cat-filter-menu.open { display: block; }
+    .cat-filter-menu button {
+      width: 100%; border: 0; background: transparent; padding: 9px 13px;
+      text-align: right; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      color: var(--ink);
+    }
+    .cat-filter-menu button:hover { background: #fff7ed; }
+    .cat-filter-menu button.active { background: #ffedd5; color: var(--brand-dark); }
+    .cat-manage-list { display: flex; flex-direction: column; gap: 8px; }
+    .cat-manage-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px; border-radius: 10px; background: #fff7ed; border: 1px solid var(--border);
+      font-size: 0.9rem; font-weight: 700; position: relative;
+    }
+    .cat-dots-wrap { position: relative; flex-shrink: 0; }
+    .cat-dots-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; color: var(--ink); font-size: 1rem; line-height: 1;
+      cursor: pointer; display: grid; place-items: center; font-weight: 900;
+    }
+    .cat-dots-btn:hover { background: #ffedd5; }
+    .cat-dots-menu {
+      display: none; position: absolute; top: calc(100% + 4px); left: 0;
+      min-width: 155px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.14); z-index: 95; overflow: hidden;
+    }
+    .cat-dots-menu.open { display: block; }
+    .cat-dots-menu button {
+      width: 100%; border: 0; background: transparent; padding: 9px 12px;
+      text-align: right; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #f1f5f9;
+    }
+    .cat-dots-menu button:last-child { border-bottom: 0; }
+    .cat-dots-menu button:hover { background: #f8fafc; }
+    .cat-dots-menu button.danger-item { color: var(--danger); }
+    .cat-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: #fff7ed; border: 1px solid var(--border); color: #7c2d12;
+      font-size: 0.76rem; font-weight: 700; margin-right: 6px;
+    }
+    #txCard {
+      background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #9a3412 100%);
+      border-color: rgba(253, 186, 116, 0.45);
+      box-shadow: 0 6px 20px rgba(124, 45, 18, 0.18);
+    }
+    .collapse-toggle {
+      width: 100%; border: 0; background: transparent; padding: 2px 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; text-align: right; color: #fff7ed;
+    }
+    .collapse-toggle h2 { margin: 0; font-size: 1rem; font-weight: 700; color: #fff7ed; }
+    .collapse-arrow { font-size: 1rem; color: #fed7aa; transition: transform 0.2s ease; }
+    .collapse-panel { display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(254, 215, 170, 0.35); }
+    #txCard label { color: #ffedd5; }
+    .collapse-card.open .collapse-panel { display: block; }
+    .collapse-card.open .collapse-arrow { transform: rotate(180deg); }
+
+    .grid-form {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 0.92rem; background: #fff;
+    }
+    #empName::placeholder { color: #475569; opacity: 1; font-weight: 600; }
+
+    .btn {
+      border: 0; border-radius: 9px; padding: 9px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-soft { background: #fff7ed; color: #431407; border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-wa { background: var(--wa-soft); color: var(--wa); border: 1px solid #bbf7d0; }
+    .btn-wa:hover { background: #dcfce7; }
+    .btn-settle { background: var(--settle-soft); color: var(--settle); border: 1px solid #bfdbfe; }
+    .btn-settle:hover { background: #dbeafe; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); border-left: 1px solid #ffedd5; text-align: right; white-space: nowrap; }
+    th:last-child, td:last-child { border-left: 0; }
+    th { background: #ffedd5; font-weight: 700; color: #7c2d12; }
+    #employeesTbody td:nth-child(2),
+    thead th:nth-child(2),
+    #employeesTbody td:nth-child(3),
+    thead th:nth-child(3),
+    #employeesTbody td:nth-child(5),
+    thead th:nth-child(5),
+    #employeesTbody td:nth-child(6),
+    thead th:nth-child(6) { text-align: center; }
+    #employeesTbody td:nth-child(6) .actions { justify-content: center; }
+        .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .emp-menu-wrap { position: relative; display: inline-block; }
+    .emp-menu-btn { padding: 6px 10px; font-size: 0.85rem; line-height: 1; }
+    .emp-dropdown {
+      display: none; position: fixed; min-width: 165px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14); overflow: hidden; z-index: 50;
+    }
+    .emp-dropdown.open { display: block; }
+    .emp-dropdown button {
+      width: 100%; border: 0; background: transparent; padding: 10px 12px;
+      text-align: right; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .emp-dropdown button:last-child { border-bottom: 0; }
+    .emp-dropdown button:hover { background: #f8fafc; }
+        .emp-dropdown button.danger-item { color: var(--danger); }
+    .emp-submenu-wrap { position: relative; border-bottom: 1px solid #f1f5f9; }
+    .emp-submenu-wrap > button { border-bottom: 0; justify-content: space-between; }
+    .emp-submenu-list {
+      display: none;
+      background: #fffaf5;
+      border-top: 1px solid #f1f5f9;
+    }
+    .emp-submenu-list.open { display: block; }
+    .emp-submenu-list button {
+      padding: 9px 24px 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .emp-submenu-list button:hover { background: #ffedd5; }
+    .badge-pos { color: var(--ok); font-weight: 700; }
+    .badge-neg { color: var(--danger); font-weight: 700; }
+    .sub-val { display: block; font-size: 0.78rem; margin-top: 2px; font-weight: 700; }
+
+    .settlement-vault {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .settlement-vault.visible { display: block; }
+    .settlement-vault-toggle {
+      width: 100%;
+      border: 0;
+      background: #f1f5f9;
+      color: var(--ink);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .settlement-vault-toggle:hover { background: #fed7aa; }
+    .settlement-vault-list {
+      display: none;
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .settlement-vault.open .settlement-vault-list { display: block; }
+    .settlement-item-line {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 6px;
+    }
+    .settlement-item-line:last-child { margin-bottom: 0; }
+    .settlement-item-line.expanded {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      background: #ffffff;
+    }
+    .settlement-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .settlement-row:last-child { margin-bottom: 0; }
+    .settlement-row .settlement-item-line {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin-bottom: 0;
+    }
+    .settlement-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .settlement-dots-wrap {
+      position: relative;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+    .settlement-dots-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff7ed;
+      color: #431407;
+      font-size: 0.95rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+    }
+    .settlement-dots-btn:hover { background: #ffedd5; }
+    .settlement-dots-menu {
+      display: none;
+      position: fixed;
+      min-width: 175px;
+      background: var(--card, #fff);
+      border: 1px solid var(--border, #fed7aa);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      z-index: 125;
+      overflow: hidden;
+    }
+    .settlement-dots-menu.open { display: block; }
+    .settlement-dots-menu button {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 9px 12px;
+      text-align: right;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink, #111827);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .settlement-dots-menu button:last-child { border-bottom: 0; }
+    .settlement-dots-menu button:hover { background: #fff7ed; }
+    .settlement-dots-menu button.danger-item { color: var(--danger, #dc2626); }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      z-index: 60; align-items: center; justify-content: center; padding: 14px;
+    }
+    #editSettlementModal.modal-backdrop {
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 760px; max-height: 88vh; overflow: auto;
+      background: var(--card); border-radius: 14px; padding: 18px; border: 1px solid var(--border);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; }
+    .modal-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .archive-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .wa-dropdown { position: relative; display: inline-block; }
+    .wa-dropdown-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .wa-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 245px;
+      max-width: 300px;
+      background: var(--card, #fff);
+      border: 1px solid var(--border, #fed7aa);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+      z-index: 80;
+      padding: 6px 0;
+    }
+    .wa-dropdown.open .wa-dropdown-menu { display: block; }
+    .wa-dropdown-menu > button,
+    .wa-submenu-toggle {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 9px 13px;
+      text-align: right;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink, #111827);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wa-dropdown-menu > button:hover,
+    .wa-submenu-toggle:hover { background: #fff7ed; }
+    .wa-submenu-list {
+      display: none;
+      max-height: 210px;
+      overflow-y: auto;
+      background: #fffaf5;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .wa-submenu-list.open { display: block; }
+    .wa-submenu-list button {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 8px 18px 8px 13px;
+      text-align: right;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-bottom: 1px solid #f8fafc;
+    }
+    .wa-submenu-list button:last-child { border-bottom: 0; }
+    .wa-submenu-list button:hover { background: #ffedd5; }
+    .tx-dots-wrap { position: relative; display: inline-flex; justify-content: center; }
+    .tx-dots-btn {
+      width: 30px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--border, #fed7aa);
+      background: #fff7ed; color: #431407;
+      font-size: 0.95rem; font-weight: 900; line-height: 1;
+      cursor: pointer; display: inline-grid; place-items: center;
+    }
+    .tx-dots-btn:hover { background: #ffedd5; }
+    .tx-dots-menu {
+      display: none;
+      position: fixed;
+      min-width: 170px;
+      background: var(--card, #fff);
+      border: 1px solid var(--border, #fed7aa);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      z-index: 110;
+      overflow: hidden;
+    }
+    .tx-dots-menu.open { display: block; }
+    .tx-dots-menu button {
+      width: 100%; border: 0; background: transparent;
+      padding: 9px 12px; text-align: right;
+      font-size: 0.84rem; font-weight: 700; color: var(--ink, #111827);
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .tx-dots-menu button:last-child { border-bottom: 0; }
+    .tx-dots-menu button:hover { background: #fff7ed; }
+    .tx-dots-menu button.danger-item { color: var(--danger, #dc2626); }
+    .party-archive-summary {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: -4px 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffaf5;
+      border: 1px solid var(--border);
+    }
+    .party-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 8px;
+      width: calc(100% + 120px);
+      max-width: calc(88vw);
+      margin-bottom: 4px;
+    }
+    .party-filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 135px;
+    }
+    .party-filter-field label {
+      margin: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .party-filter-field input,
+    .party-filter-field select {
+      padding: 6px 8px;
+      font-size: 0.82rem;
+    }
+    .party-metrics-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .party-archive-summary.visible { display: flex; }
+    .party-archive-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 8px;
+      width: 100%;
+    }
+    .party-eval-dropdown {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .export-share-dropdown {
+      flex-shrink: 0;
+    }
+    .export-share-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .export-share-dropdown > summary.export-share-trigger {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff7ed;
+      color: #7c2d12;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .export-share-dropdown > summary.export-share-trigger::-webkit-details-marker { display: none; }
+    .export-share-dropdown > summary.export-share-trigger:hover {
+      background: #ffedd5;
+      border-color: var(--brand);
+    }
+    .export-share-dropdown[open] > summary.export-share-trigger {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand-dark);
+    }
+    .export-share-menu {
+      position: fixed;
+      top: auto;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: min(340px, calc(100vw - 28px));
+      min-width: 240px;
+      max-width: calc(100vw - 28px);
+      background: var(--card, #fff);
+      border: 1px solid var(--border, #fed7aa);
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+      z-index: 120;
+      padding: 6px 0;
+      overflow: hidden;
+    }
+    .export-share-menu > button,
+    .export-share-menu .wa-submenu-toggle {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 10px 14px;
+      text-align: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink, #111827);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: normal;
+      line-height: 1.35;
+    }
+    .export-share-menu > button:last-of-type { border-bottom: 0; }
+    .export-share-menu > button:hover,
+    .export-share-menu .wa-submenu-toggle:hover { background: #fff7ed; }
+    .export-share-menu .wa-submenu-list button {
+      text-align: center;
+      white-space: normal;
+      line-height: 1.35;
+      padding: 9px 14px;
+    }
+    .party-eval-dropdown > summary.party-eval-trigger {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff7ed;
+      color: #7c2d12;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 100%;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .party-eval-dropdown > summary.party-eval-trigger::-webkit-details-marker { display: none; }
+    .party-eval-dropdown > summary.party-eval-trigger:hover {
+      background: #ffedd5;
+      border-color: var(--brand);
+    }
+    .party-eval-dropdown[open] > summary.party-eval-trigger {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand-dark);
+    }
+    .party-eval-arrow {
+      font-size: 0.72rem;
+      transition: transform 0.15s ease;
+    }
+    .party-eval-dropdown[open] .party-eval-arrow {
+      transform: rotate(180deg);
+    }
+    @media (max-width: 600px) {
+      .party-eval-dropdown > summary.party-eval-trigger {
+        padding: 5px 9px;
+        font-size: 0.74rem;
+      }
+    }
+    .party-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .party-metric .arrow {
+      font-size: 0.82rem;
+      line-height: 1;
+    }
+    .party-metric.debit { color: var(--danger); border-color: #fecaca; background: var(--danger-soft); }
+    .party-metric.credit { color: var(--ok); border-color: #bbf7d0; background: var(--wa-soft); }
+    .party-metric .arrow { font-size: 1rem; line-height: 1; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .row-gap { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .theme-option {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .theme-option:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+    .theme-option.active {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.18);
+      background: #fffaf5;
+    }
+    .theme-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .theme-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .theme-tag {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  
+    /* ===== التكيف التلقائي مع جميع الشاشات (كمبيوتر / تابلت / هاتف) ===== */
+
+    /* تخطيط نموذج إضافة معاملة مطابق للصورة على شاشات الكمبيوتر */
+    #txForm.grid-form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 16px;
+      align-items: end;
+    }
+
+    #txForm.grid-form > div:nth-child(4) {
+      grid-column: 1 / 2; /* حقل البيان */
+    }
+
+    #txForm.grid-form > div:nth-child(5) {
+      grid-column: 2 / 3; /* زر إضافة للواصل */
+    }
+
+    /* تحسين المسافات والهوامش على الشاشات المتوسطة (تابلت) */
+    @media (max-width: 900px) {
+      main {
+        padding: 0 12px 32px;
+        margin: 14px auto;
+      }
+
+      #txForm.grid-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      #txForm.grid-form > div:nth-child(4),
+      #txForm.grid-form > div:nth-child(5) {
+        grid-column: auto;
+      }
+
+      #txForm.grid-form > div:nth-child(5) {
+        grid-column: 1 / -1; /* الزر يأخذ العرض الكامل لسهولة الضغط */
+      }
+    }
+
+    /* تحسين العرض على شاشات الهاتف */
+    @media (max-width: 600px) {
+      header {
+        padding: 10px 12px;
+        min-height: 70px;
+      }
+
+      .brand-title {
+        font-size: clamp(1.1rem, 5.2vw, 1.45rem);
+        letter-spacing: 1.4px;
+        padding: 2px 8px;
+      }
+
+      .directed-by {
+        font-size: 0.56rem;
+      }
+
+      .sync-pill {
+        font-size: 0.72rem;
+        padding: 4px 9px 4px 7px;
+      }
+
+      .menu-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+      }
+
+      main {
+        margin: 12px auto;
+        padding: 0 10px 28px;
+      }
+
+      .card {
+        padding: 13px;
+        border-radius: 12px;
+      }
+
+      #txForm.grid-form,
+      .grid-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      #txForm.grid-form > div:nth-child(4),
+      #txForm.grid-form > div:nth-child(5) {
+        grid-column: auto;
+      }
+
+      input, select, .btn {
+        font-size: 0.95rem;
+        padding: 10px 12px;
+      }
+
+      .table-wrap {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      th, td {
+        padding: 8px 8px;
+        font-size: 0.84rem;
+      }
+
+      .modal-backdrop {
+        padding: 10px;
+      }
+
+      .modal {
+        padding: 14px;
+        max-height: 92vh;
+        border-radius: 12px;
+      }
+
+      .modal-head h3 {
+        font-size: 0.98rem;
+      }
+
+      .archive-actions .btn,
+      .row-gap .btn {
+        flex: 1 1 auto;
+      }
+
+      .theme-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="menu-wrap">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="القائمة">☰</button>
+        <div id="dropdownMenu" class="dropdown">
+          <div class="menu-submenu-wrap">
+            <button type="button" id="insertSubmenuBtn" class="menu-submenu-toggle">
+              <span>➕ إدراج</span>
+              <span id="insertSubmenuArrow">▾</span>
+            </button>
+            <div id="insertSubmenuList" class="menu-submenu-list">
+              <button type="button" id="openAddEmpBtn">• إدراج اسم جديد</button>
+              <button type="button" id="openAddCategoryBtn">• إدراج تصنيف</button>
+            </div>
+          </div>
+          <button type="button" id="openSyncBtn">🔄 إعدادات المزامنة</button>
+          <button type="button" id="openThemeBtn">🎨 طابع التطبيق</button>
+        </div>
+      </div>
+    </div>
+    <div class="brand-center">
+      <div class="brand-title logo-tym" aria-label="TAM"><span class="tym-char" style="--i:0">T</span><span class="tym-char" style="--i:1">A</span><span class="tym-char" style="--i:2">M</span></div>
+      <div class="app-subtitle-repeat"><span class="app-subtitle">تطبيق محاسبي شامل</span></div>
+      <div class="directed-repeat"><span class="directed-by">directed by taher wanees</span></div>
+    </div>
+    <div class="sync-wrap"><div id="syncStatus" class="sync-pill local"><span class="sync-dot" aria-hidden="true"></span><span>Local</span></div></div>
+  </header>
+
+  <main>
+    <section class="card collapse-card" id="txCard">
+      <button type="button" class="collapse-toggle" id="txToggleBtn" aria-expanded="false" aria-controls="txCollapsePanel">
+        <h2>إضافة معاملة</h2>
+        <span class="collapse-arrow" id="txCollapseArrow">▾</span>
+      </button>
+      <div class="collapse-panel" id="txCollapsePanel">
+        <form id="txForm" class="grid-form">
+          <div>
+            <label for="txEmployee">الاسم</label>
+            <select id="txEmployee" required></select>
+          </div>
+          <div>
+            <label for="txType">النوع</label>
+            <select id="txType">
+              <option value="debit" selected>سحب (-)</option>
+              <option value="credit">إيداع (+)</option>
+            </select>
+          </div>
+          <div>
+            <label for="txAmount">القيمة</label>
+            <input id="txAmount" type="number" step="0.01" min="0.01" placeholder="0" required />
+          </div>
+          <div>
+            <label for="txNote">البيان</label>
+            <input id="txNote" type="text" placeholder="اكتب البيان هنا..." />
+          </div>
+          <div>
+            <button class="btn btn-primary" type="submit" style="width:100%;">إضافة للواصل</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head-row">
+        <h2 id="sectionTitleHeading">قائمة الموظفين والأرصدة</h2>
+        <div class="cat-filter-wrap" id="catFilterWrap">
+          <button type="button" class="cat-filter-btn" id="catFilterBtn" aria-expanded="false" aria-label="اختيار التصنيف">
+            <span>▾</span>
+          </button>
+          <div class="cat-filter-menu" id="catFilterMenu"></div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>بداية المدة</th>
+              <th>أيام العمل</th>
+              <th>الموقف المالي</th>
+              <th>المعاملات</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="employeesTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة إدراج موظف -->
+  <div id="addEmpModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>إدراج اسم جديد</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="addEmpModal">← رجوع للإدخال</button>
+      </div>
+      <form id="addEmpForm" class="grid-form">
+        <div>
+          <label for="empEntityType">نوع الإدراج</label>
+          <select id="empEntityType">
+            <option value="employee" selected>إدراج موظف</option>
+            <option value="party">إدراج مورد أو عميل</option>
+          </select>
+        </div>
+        <div>
+          <label for="empName">الاسم</label>
+          <input id="empName" type="text" required placeholder="طاهر ونيس" />
+        </div>
+        <div id="empStartDateWrap">
+          <label for="empStartDate">تاريخ بداية المدة</label>
+          <input id="empStartDate" type="date" />
+        </div>
+        <div id="empSalaryModeWrap">
+          <label for="empSalaryMode">نظام الراتب</label>
+          <select id="empSalaryMode">
+            <option value="fixed" selected>قيمة ثابتة (تحديد راتب)</option>
+            <option value="none">بدون راتب مسبق (حساب المعاملات فقط)</option>
+          </select>
+        </div>
+        <div id="empSalaryWrap">
+          <label for="empSalary">قيمة الراتب</label>
+          <input id="empSalary" type="number" step="0.01" min="0" placeholder="0" />
+        </div>
+        <div>
+          <label for="empTxMode">نوع المعاملات</label>
+          <select id="empTxMode">
+            <option value="cash" selected>سحب وإيداع</option>
+            <option value="trade">مشتريات ومدفوعات</option>
+          </select>
+        </div>
+        <div>
+          <label for="empCategory">التصنيف (إجباري)</label>
+          <select id="empCategory" required>
+            <option value="">-- اختر تصنيفاً --</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل الراتب -->
+  <div id="editSalaryModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="editSalaryTitle">تعديل قيمة الراتب</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="editSalaryModal">← رجوع للإدخال</button>
+      </div>
+      <form id="editSalaryForm" class="grid-form">
+        <input id="editSalaryEmpId" type="hidden" />
+        <div>
+          <label for="editSalaryInput">قيمة الراتب الجديدة (شهر 30 يوم)</label>
+          <input id="editSalaryInput" type="number" step="0.01" min="0" required />
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ الراتب</button>
+        </div>
+      </form>
+      <p id="editSalaryMeta" class="muted" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- نافذة إدراج تصنيف -->
+  <div id="addCategoryModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-head">
+        <h3>إدراج تصنيف جديد</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="addCategoryModal">← رجوع للإدخال</button>
+      </div>
+      <form id="addCategoryForm" class="grid-form">
+        <div>
+          <label for="categoryNameInput">اسم التصنيف</label>
+          <input id="categoryNameInput" type="text" required placeholder="مثال: سلف، بونص، مواصلات" />
+        </div>
+        <div>
+          <label for="categoryKindInput">نوع التصنيف</label>
+          <select id="categoryKindInput" required>
+            <option value="employee" selected>خاص لموظف</option>
+            <option value="party">خاص لمورد أو عميل</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ التصنيف</button>
+        </div>
+      </form>
+      <div id="categoriesListWrap" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل اسم التصنيف -->
+  <div id="editCategoryModal" class="modal-backdrop" style="z-index: 92;">
+    <div class="modal" style="max-width: 460px;">
+      <div class="modal-head">
+        <h3>تعديل اسم التصنيف</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="editCategoryModal">← رجوع</button>
+      </div>
+      <form id="editCategoryForm" class="grid-form">
+        <input id="editCategoryIndex" type="hidden" />
+        <div>
+          <label for="editCategoryInput">اسم التصنيف الجديد</label>
+          <input id="editCategoryInput" type="text" required placeholder="أدخل اسم التصنيف الجديد" />
+        </div>
+        <div>
+          <label for="editCategoryKindInput">نوع التصنيف</label>
+          <select id="editCategoryKindInput" required>
+            <option value="employee">خاص لموظف</option>
+            <option value="party">خاص لمورد أو عميل</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ التعديل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل تاريخ بداية المدة -->
+  <div id="editStartDateModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="editStartDateTitle">تعديل تاريخ بداية المدة</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="editStartDateModal">← رجوع للإدخال</button>
+      </div>
+      <form id="editStartDateForm" class="grid-form">
+        <input id="editStartDateEmpId" type="hidden" />
+        <div>
+          <label for="editStartDateInput">تاريخ بداية المدة الجديد</label>
+          <input id="editStartDateInput" type="date" required />
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ التاريخ</button>
+        </div>
+      </form>
+      <p id="editStartDateMeta" class="muted" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+    <!-- نافذة تعديل اسم الموظف -->
+  <div id="editNameModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="editNameTitle">تعديل الاسم</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="editNameModal">← رجوع للإدخال</button>
+      </div>
+      <form id="editNameForm" class="grid-form">
+        <input id="editNameEmpId" type="hidden" />
+        <div>
+          <label for="editNameInput">الاسم الجديد</label>
+          <input id="editNameInput" type="text" required placeholder="أدخل الاسم الجديد" />
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ الاسم</button>
+        </div>
+      </form>
+      <p id="editNameMeta" class="muted" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل نظام المعاملات ونوع الحساب -->
+  <div id="editTxModeModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 500px;">
+      <div class="modal-head">
+        <h3 id="editTxModeTitle">تعديل نظام المعاملات</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="editTxModeModal">← رجوع للإدخال</button>
+      </div>
+      <form id="editTxModeForm" class="grid-form">
+        <input id="editTxModeEmpId" type="hidden" />
+        <div>
+          <label for="editTxModeEntityType">نوع الحساب</label>
+          <select id="editTxModeEntityType">
+            <option value="employee">موظف</option>
+            <option value="party">مورد أو عميل</option>
+          </select>
+        </div>
+        <div>
+          <label for="editTxModeSelect">نظام المعاملات</label>
+          <select id="editTxModeSelect">
+            <option value="cash">سحب وإيداع</option>
+            <option value="trade">مشتريات ومدفوعات</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ نظام المعاملات</button>
+        </div>
+      </form>
+      <p id="editTxModeMeta" class="muted" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل تصنيف الشخص -->
+  <div id="editEmpCategoryModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 480px;">
+      <div class="modal-head">
+        <h3 id="editEmpCategoryTitle">تعديل التصنيف</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="editEmpCategoryModal">← رجوع للإدخال</button>
+      </div>
+      <form id="editEmpCategoryForm" class="grid-form">
+        <input id="editEmpCategoryEmpId" type="hidden" />
+        <div>
+          <label for="editEmpCategorySelect">اختر التصنيف</label>
+          <select id="editEmpCategorySelect" required>
+            <option value="">-- اختر تصنيفاً --</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ التصنيف</button>
+        </div>
+      </form>
+      <p id="editEmpCategoryMeta" class="muted" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل معاملة في الأرشيف -->
+  <div id="editTxModal" class="modal-backdrop" style="z-index: 93;">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-head">
+        <h3 id="editTxTitle">تعديل المعاملة</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="editTxModal">← رجوع للأرشيف</button>
+      </div>
+      <form id="editTxForm" class="grid-form">
+        <input id="editTxEmpId" type="hidden" />
+        <input id="editTxId" type="hidden" />
+        <div>
+          <label for="editTxType">النوع</label>
+          <select id="editTxType">
+            <option value="debit">سحب (-)</option>
+            <option value="credit">إيداع (+)</option>
+          </select>
+        </div>
+        <div>
+          <label for="editTxAmount">القيمة</label>
+          <input id="editTxAmount" type="number" step="0.01" min="0.01" required />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="editTxNote">البيان</label>
+          <input id="editTxNote" type="text" placeholder="اكتب البيان هنا..." />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ التعديل وتحديث كل البيانات تلقائياً</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل تسوية (الواصل نقدًا / إعادة الحساب تلقائياً) -->
+  <div id="editSettlementModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-head">
+        <h3 id="editSettlementTitle">تعديل التسوية</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="editSettlementModal">← رجوع للأرشيف</button>
+      </div>
+      <form id="editSettlementForm" class="grid-form">
+        <input id="editSettlementEmpId" type="hidden" />
+        <input id="editSettlementId" type="hidden" />
+        <div>
+          <label for="editSettlementStartDate">تاريخ بداية المدة</label>
+          <input id="editSettlementStartDate" type="date" />
+        </div>
+        <div>
+          <label for="editSettlementDays">عدد الأيام</label>
+          <input id="editSettlementDays" type="number" min="0" step="1" />
+        </div>
+        <div>
+          <label for="editSettlementAccrued">قيمة الأيام المستحقة</label>
+          <input id="editSettlementAccrued" type="number" step="0.01" />
+        </div>
+        <div>
+          <label for="editSettlementCashType">نوع الواصل نقدًا</label>
+          <select id="editSettlementCashType">
+            <option value="debit">سحب (-)</option>
+            <option value="credit">إيداع (+)</option>
+          </select>
+        </div>
+        <div>
+          <label for="editSettlementCashAmount">قيمة الواصل نقدًا</label>
+          <input id="editSettlementCashAmount" type="number" step="0.01" min="0" required />
+        </div>
+        <div>
+          <label for="editSettlementPreviewNet">الموقف المالي بعد التعديل</label>
+          <input id="editSettlementPreviewNet" type="text" readonly style="font-weight:700;background:#f8fafc;" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ التعديل وتحديث كل القيم تلقائياً</button>
+        </div>
+      </form>
+      <p id="editSettlementMeta" class="muted" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- نافذة طابع التطبيق -->
+  <div id="themeModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 680px;">
+      <div class="modal-head">
+        <h3></h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="themeModal">← رجوع للإدخال</button>
+      </div>
+      <p class="muted" style="margin:0 0 10px;">اختر الطابع اللوني المناسب للتطبيق</p>
+      <div id="themeGrid" class="theme-grid"></div>
+    </div>
+  </div>
+
+  <!-- نافذة إعدادات المزامنة -->
+  <div id="syncModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>إعدادات المزامنة التلقائية</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="syncModal">← رجوع للإدخال</button>
+      </div>
+      <label for="scriptUrlInput">رابط Google Apps Script (ينتهي بـ /exec)</label>
+      <input id="scriptUrlInput" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" />
+      <p id="lastSyncInfo" class="muted" style="margin-top:8px;"></p>
+      <div class="row-gap">
+        <button id="saveSyncUrlBtn" class="btn btn-primary" type="button">حفظ ومزامنة</button>
+        <button id="pushNowBtn" class="btn btn-soft" type="button">رفع اللقطة الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الأرشيف وحذف المعاملات + PDF + واتساب + رجوع -->
+  <div id="archiveModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="archiveTitle">أرشيف الموظف</h3>
+        <div class="modal-nav">
+          <button id="backToInputBtn" class="btn btn-soft btn-sm" type="button" data-close="archiveModal">← رجوع إلى صفحة الإدخال</button>
+        </div>
+      </div>
+
+      <div id="partyArchiveSummary" class="party-archive-summary visible" aria-live="polite">
+        <div class="party-archive-top-row">
+          <details class="party-eval-dropdown" id="partyEvalDropdown" style="display:none;flex:1 1 auto;min-width:0;">
+            <summary class="party-eval-trigger">
+              <span>تقييم المعاملات</span>
+              <span class="party-eval-arrow">▾</span>
+            </summary>
+            <div class="party-filter-bar" style="margin-top:8px;">
+              <div class="party-filter-field">
+                <label for="partyRangeMode">نظام المدة</label>
+                <select id="partyRangeMode">
+                  <option value="all" selected>الكل (بدون تحديد مدة)</option>
+                  <option value="range">تحديد فترة (من - إلى)</option>
+                </select>
+              </div>
+              <div class="party-filter-field" id="partyFromWrap" style="display:none;">
+                <label for="partyDateFrom">من تاريخ</label>
+                <input id="partyDateFrom" type="date" />
+              </div>
+              <div class="party-filter-field" id="partyToWrap" style="display:none;">
+                <label for="partyDateTo">إلى تاريخ</label>
+                <input id="partyDateTo" type="date" />
+              </div>
+              <div class="party-filter-field">
+                <label for="partyCalcScope">حساب الإجمالي</label>
+                <select id="partyCalcScope">
+                  <option value="both" selected>المشتريات والمدفوعات معًا</option>
+                  <option value="debit">إجمالي المشتريات</option>
+                  <option value="credit">إجمالي المدفوعات</option>
+                  <option value="net">الإجمالي الكلي (الصافي)</option>
+                </select>
+              </div>
+            </div>
+            <div class="party-metrics-row" style="margin-top:6px;">
+              <span class="party-metric debit" id="partyDebitBadge"><span class="arrow">↓</span><span>إجمالي المشتريات: <strong id="partyTotalDebit">0.00</strong></span></span>
+              <span class="party-metric credit" id="partyCreditBadge"><span class="arrow">↑</span><span>إجمالي المدفوعات: <strong id="partyTotalCredit">0.00</strong></span></span>
+              <span class="party-metric" id="partyNetBadge"><span>الإجمالي الكلي: <strong id="partyTotalNet">0.00</strong></span></span>
+            </div>
+          </details>
+
+          <details class="export-share-dropdown" id="exportShareDropdown">
+            <summary class="export-share-trigger">
+              <span>خيارات التصدير والإرسال</span>
+              <span class="party-eval-arrow">▾</span>
+            </summary>
+            <div class="export-share-menu" role="menu">
+              <button id="exportPdfBtn" type="button">📄 تصدير PDF</button>
+              <button type="button" id="waSendAllCurrentTextBtn">💬 إرسال المعاملات الحالية كلها إلى واتساب</button>
+              <div class="wa-submenu-wrap">
+                <button type="button" id="waArchiveVaultToggleBtn" class="wa-submenu-toggle">
+                  <span>🗄️ إرسال أرشيف من مخزن الأرشيف</span>
+                  <span id="waArchiveVaultArrow">▾</span>
+                </button>
+                <div id="waArchiveVaultList" class="wa-submenu-list"></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div id="settlementVault" class="settlement-vault">
+        <button id="settlementVaultToggle" class="settlement-vault-toggle" type="button" onclick="toggleSettlementVault()">
+          <span>مخزن التسويات <span id="settlementCountBadge" class="muted"></span></span>
+          <span id="settlementVaultArrow">▾</span>
+        </button>
+        <div id="settlementVaultList" class="settlement-vault-list"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>النوع</th>
+              <th>القيمة</th>
+              <th>البيان</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="archiveTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأمين العمليات الحساسة -->
+  <div id="securityModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3 id="securityTitle">تأكيد عملية حساسة</h3>
+        <button class="btn btn-soft btn-sm" type="button" data-close="securityModal">✕ إغلاق</button>
+      </div>
+      <p id="securityDesc" class="muted" style="margin:0 0 10px;"></p>
+      <div style="margin-bottom:10px;">
+        <label for="securityPinInput">رمز الأمان (الافتراضي: 1234 — أو اكتب تأكيد)</label>
+        <input id="securityPinInput" type="password" placeholder="أدخل رمز الأمان أو كلمة تأكيد" autocomplete="off" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink);">
+          <input id="securityDoubleCheck" type="checkbox" style="width:auto;" />
+          <span>أقرّ بصحة هذه العملية وأتحمل مسؤولية التعديل/الحذف</span>
+        </label>
+      </div>
+      <p id="securityError" class="badge-neg" style="display:none;margin:0 0 8px;font-size:0.84rem;"></p>
+      <div class="row-gap">
+        <button id="securityCancelBtn" class="btn btn-soft" type="button">إلغاء</button>
+        <button id="securityConfirmBtn" class="btn btn-danger" type="button">تأكيد وتنفيذ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="empFloatingMenu" class="emp-dropdown">
+    <button type="button" id="empMenuSettleBtn" class="danger-item">تسوية</button>
+    <div class="emp-submenu-wrap">
+      <button type="button" id="empMenuEditDataBtn">
+        <span>تعديل بيانات الموظف</span>
+        <span id="empMenuEditDataArrow">▾</span>
+      </button>
+      <div id="empEditDataSubmenu" class="emp-submenu-list">
+        <button type="button" id="empMenuEditNameBtn">• تعديل الاسم</button>
+        <button type="button" id="empMenuStartDateBtn">• تعديل تاريخ بداية المدة</button>
+        <button type="button" id="empMenuTxModeBtn">• تعديل نظام المعاملات</button>
+        <button type="button" id="empMenuCategoryBtn">• تعديل تصنيف</button>
+        <button type="button" id="empMenuSalaryBtn">• قيمة الراتب</button>
+      </div>
+    </div>
+    <button type="button" id="empMenuArchiveBtn">أرشيف الموظف</button>
+    <button type="button" id="empMenuDeleteBtn" class="danger-item">حذف موظف</button>
+  </div>
+
+  <script>
+    const DEFAULT_SCRIPT_URL = "";
+    const STORAGE_KEY_SNAPSHOT = "xmart_employees_snapshot_v1";
+    const STORAGE_KEY_URL = "xmart_script_url_v1";
+    const STORAGE_KEY_UPDATED = "xmart_last_updated_v1";
+    const STORAGE_KEY_PENDING_PUSH = "xmart_pending_push_v1";
+
+    let employeesSnapshot = [];
+    let currentArchiveEmpId = null;
+    let isSyncing = false;
+    let pendingPushTimer = null;
+    let hasPendingPush = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function getScriptUrl() {
+      return (localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_SCRIPT_URL || "").trim();
+    }
+
+    function setSyncStatus(text, cls = "") {
+      const el = $("syncStatus");
+      el.className = "sync-pill " + cls;
+      el.innerHTML = `<span class="sync-dot" aria-hidden="true"></span><span>${escapeHtml(text)}</span>`;
+    }
+
+    function uid() {
+      return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    }
+
+    function isPartyEntity(emp) {
+      return Boolean(emp && emp.entityType === "party");
+    }
+
+    function usesTradeTxLabels(emp) {
+      if (!emp) return false;
+      if (emp.txMode === "trade") return true;
+      if (emp.txMode === "cash") return false;
+      return isPartyEntity(emp);
+    }
+
+    function getDailySalary(emp) {
+      if (!emp || isPartyEntity(emp) || emp.salaryMode === "none") return 0;
+      const salary = Math.max(0, Number(emp.salary) || 0);
+      return salary / 30;
+    }
+
+    function getAccruedSalary(emp, endDateObj = new Date()) {
+      const daily = getDailySalary(emp);
+      if (!daily) return 0;
+      const days = calcDaysBetween(emp && emp.startDate, endDateObj);
+      return daily * days;
+    }
+
+    function getEffectiveBalance(emp, endDateObj = new Date()) {
+      const opening = Number(emp && emp.openingBalance) || 0;
+      const txBalance = calcBalance(emp && emp.archive, emp);
+      const accrued = getAccruedSalary(emp, endDateObj);
+      return opening + accrued + txBalance;
+    }
+
+    function formatBalanceWithStatus(bal) {
+      const num = Number(bal) || 0;
+      const absVal = Math.abs(num).toFixed(2);
+      if (num < 0) {
+        return { text: `${absVal} (عليه)`, cls: "badge-neg", status: "عليه" };
+      }
+      if (num > 0) {
+        return { text: `${absVal} (له)`, cls: "badge-pos", status: "له" };
+      }
+      return { text: `0.00 (متزن)`, cls: "", status: "متزن" };
+    }
+
+    function calcBalance(archive, emp = null) {
+      const tradeSign = usesTradeTxLabels(emp) ? -1 : 1;
+      return (Array.isArray(archive) ? archive : []).reduce((sum, tx) => {
+        if (tx.type === "settlement") {
+          return Number(tx.amount) || 0;
+        }
+        const val = Number(tx.amount) || 0;
+        const delta = tx.type === "debit" ? -val : val;
+        return sum + (delta * tradeSign);
+      }, 0);
+    }
+
+    function materializeOpeningBalanceTx(emp, dateLabel = "") {
+      const opening = Number(emp && emp.openingBalance) || 0;
+      if (!opening) return { archive: Array.isArray(emp.archive) ? emp.archive : [], openingBalance: 0, consumed: false };
+      const archive = Array.isArray(emp.archive) ? emp.archive : [];
+      const alreadyHasOpening = archive.some(tx => tx && tx.isOpening);
+      if (alreadyHasOpening) {
+        return { archive, openingBalance: 0, consumed: false };
+      }
+      const tx = {
+        id: "open_" + uid(),
+        date: dateLabel || new Date().toLocaleString("ar-EG"),
+        type: opening < 0 ? "debit" : "credit",
+        amount: Math.abs(opening),
+        note: `رصيد افتتاحي (${opening < 0 ? "عليه" : "له"})`,
+        isOpening: true
+      };
+      return {
+        archive: [tx, ...archive],
+        openingBalance: 0,
+        consumed: true
+      };
+    }
+
+    function normalizeSnapshot(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw.map((emp) => {
+        const archive = Array.isArray(emp.archive) ? emp.archive : [];
+        const settlements = Array.isArray(emp.settlements) ? emp.settlements : [];
+        const entityType = emp.entityType === "party" ? "party" : "employee";
+        const txMode = (emp.txMode === "trade" || emp.txMode === "cash")
+          ? emp.txMode
+          : (entityType === "party" ? "trade" : "cash");
+        return {
+          id: String(emp.id || uid()),
+          entityType,
+          txMode,
+          name: String(emp.name || "").trim(),
+          startDate: entityType === "party" ? "" : String(emp.startDate || ""),
+          salaryMode: emp.salaryMode === "none" ? "none" : "fixed",
+          salary: emp.salaryMode === "none" ? 0 : Math.max(0, Number(emp.salary) || 0),
+          archive,
+          settlements,
+          category: String(emp.category || "").trim(),
+          openingBalance: Number(emp.openingBalance) || 0,
+          balance: calcBalance(archive, { entityType, txMode })
+        };
+      });
+    }
+
+    function loadLocalSnapshot() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_SNAPSHOT) || "[]");
+        employeesSnapshot = normalizeSnapshot(raw);
+      } catch {
+        employeesSnapshot = [];
+      }
+      hasPendingPush = localStorage.getItem(STORAGE_KEY_PENDING_PUSH) === "1";
+    }
+
+    function setPendingPush(val) {
+      hasPendingPush = Boolean(val);
+      localStorage.setItem(STORAGE_KEY_PENDING_PUSH, hasPendingPush ? "1" : "0");
+    }
+
+    function saveLocalSnapshot(updatedAtIso) {
+      localStorage.setItem(STORAGE_KEY_SNAPSHOT, JSON.stringify(employeesSnapshot));
+      if (updatedAtIso) {
+        localStorage.setItem(STORAGE_KEY_UPDATED, updatedAtIso);
+      }
+    }
+
+    function formatArchiveDateEn(dateStr) {
+      const raw = String(dateStr || "").trim();
+      if (!raw) return "-";
+      const parsed = new Date(raw);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed.toLocaleString("en-GB", {
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+      const mapDigits = (s) => s.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
+      return mapDigits(raw)
+        .replace(/ص/g, "AM")
+        .replace(/م/g, "PM");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const sel = $("txEmployee");
+      const prevVal = sel.value;
+      sel.innerHTML = employeesSnapshot.length
+        ? employeesSnapshot.map(e => `<option value="${e.id}">${escapeHtml(e.name)}</option>`).join("")
+        : `<option value="">-- لا يوجد موظفون --</option>`;
+      if (prevVal && employeesSnapshot.some(e => e.id === prevVal)) sel.value = prevVal;
+      syncTxTypeOptionsForSelectedEntity();
+
+      renderCategoryFilterMenu();
+      const filteredEmps = selectedCategoryFilter
+        ? employeesSnapshot.filter(e => String(e.category || "").trim() === selectedCategoryFilter)
+        : employeesSnapshot;
+
+      const selectedCatKind = selectedCategoryFilter ? getCategoryKind(selectedCategoryFilter) : null;
+      const allAreParties = (selectedCatKind === "party") || (filteredEmps.length > 0 && filteredEmps.every(isPartyEntity));
+      const theadRow = $("employeesTbody").closest("table").querySelector("thead tr");
+      if (theadRow) {
+        theadRow.innerHTML = allAreParties
+          ? `
+              <th>الاسم</th>
+              <th>الموقف المالي</th>
+              <th>المعاملات</th>
+              <th>إجراءات</th>
+            `
+          : `
+              <th>الاسم</th>
+              <th>بداية المدة</th>
+              <th>أيام العمل</th>
+              <th>الموقف المالي</th>
+              <th>المعاملات</th>
+              <th>إجراءات</th>
+            `;
+      }
+
+      const tbody = $("employeesTbody");
+      if (!filteredEmps.length) {
+        const emptyMsg = selectedCategoryFilter
+          ? `لا يوجد موظفون ضمن تصنيف "${escapeHtml(selectedCategoryFilter)}".`
+          : `أضف تصنيفاً من القائمة (☰) ← إدراج ← إدراج تصنيف.`;
+        tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;">${emptyMsg}</td></tr>`;
+      } else {
+        tbody.innerHTML = filteredEmps.map((emp) => {
+          const effBal = getEffectiveBalance(emp);
+          const effInfo = formatBalanceWithStatus(effBal);
+          const catBadge = emp.category ? `<span class="cat-badge">${escapeHtml(emp.category)}</span>` : "";
+          const actionCell = `
+            <td>
+              <div class="actions">
+                <div class="emp-menu-wrap">
+                  <button class="btn btn-soft btn-sm emp-menu-btn" type="button" onclick="toggleEmpMenu(event, '${emp.id}')">⋮</button>
+                </div>
+              </div>
+            </td>
+          `;
+          if (allAreParties || isPartyEntity(emp)) {
+            if (allAreParties) {
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(emp.name)}</strong>${catBadge}</td>
+                  <td class="${effInfo.cls}">${effInfo.text}</td>
+                  <td>${(emp.archive || []).length}</td>
+                  ${actionCell}
+                </tr>
+              `;
+            }
+            return `
+              <tr>
+                <td><strong>${escapeHtml(emp.name)}</strong>${catBadge}</td>
+                <td colspan="2" class="muted" style="text-align:center;">—</td>
+                <td class="${effInfo.cls}">${effInfo.text}</td>
+                <td>${(emp.archive || []).length}</td>
+                ${actionCell}
+              </tr>
+            `;
+          }
+          const days = calcDaysBetween(emp.startDate);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(emp.name)}</strong>${catBadge}</td>
+              <td>${escapeHtml(emp.startDate || "-")}</td>
+              <td>${days}</td>
+              <td class="${effInfo.cls}">${effInfo.text}</td>
+              <td>${(emp.archive || []).length}</td>
+              ${actionCell}
+            </tr>
+          `;
+        }).join("");
+      }
+
+      if (currentArchiveEmpId) {
+        renderArchiveModal(currentArchiveEmpId);
+      }
+
+      const lastUpd = localStorage.getItem(STORAGE_KEY_UPDATED);
+      $("lastSyncInfo").textContent = lastUpd ? `آخر تحديث مسجل: ${lastUpd}` : "لم تتم مزامنة سحابية بعد.";
+    }
+
+    function commitSnapshot(nextList, shouldPush = true) {
+      employeesSnapshot = normalizeSnapshot(nextList);
+      const nowIso = new Date().toISOString();
+      saveLocalSnapshot(nowIso);
+      if (shouldPush) {
+        setPendingPush(true);
+      }
+      renderAll();
+      if (shouldPush) {
+        clearTimeout(pendingPushTimer);
+        schedulePush();
+      }
+    }
+
+    function schedulePush() {
+      clearTimeout(pendingPushTimer);
+      pendingPushTimer = setTimeout(() => pushSnapshotToCloud(true), 20);
+    }
+
+    let queuedPushAfterSync = false;
+
+    async function pushSnapshotToCloud(forceImmediate = false) {
+      const url = getScriptUrl();
+      if (!url) {
+        setSyncStatus("Local", "local");
+        return;
+      }
+      if (navigator.onLine === false) {
+        setPendingPush(true);
+        setSyncStatus("Pending", "warn");
+        return;
+      }
+      if (isSyncing) {
+        if (forceImmediate) queuedPushAfterSync = true;
+        return;
+      }
+      isSyncing = true;
+      setSyncStatus("Uploading...", "warn");
+
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
+      try {
+        const payload = JSON.stringify({
+          action: "saveSnapshot",
+          employeesSnapshot,
+          updatedAt: new Date().toISOString()
+        });
+
+        const sep = url.includes("?") ? "&" : "?";
+        const fastUrl = `${url}${sep}_t=${Date.now()}`;
+
+        await fetch(fastUrl, {
+          method: "POST",
+          mode: "no-cors",
+          cache: "no-store",
+          keepalive: payload.length < 60000,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: payload,
+          signal: controller ? controller.signal : undefined
+        });
+
+        setPendingPush(false);
+        setSyncStatus("Synced", "ok");
+      } catch {
+        setPendingPush(true);
+        setSyncStatus("Upload Error", "err");
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        isSyncing = false;
+        if (queuedPushAfterSync) {
+          queuedPushAfterSync = false;
+          pushSnapshotToCloud(false);
+        }
+      }
+    }
+
+    function pullSnapshotFromCloud(force = false) {
+      return new Promise((resolve) => {
+        const url = getScriptUrl();
+        if (!url) {
+          setSyncStatus("Local", "local");
+          return resolve(false);
+        }
+        if (!force && hasPendingPush) {
+          setSyncStatus("Pending", "warn");
+          return resolve(false);
+        }
+
+        const cbName = "__xmart_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const script = document.createElement("script");
+        const sep = url.includes("?") ? "&" : "?";
+        script.src = `${url}${sep}callback=${cbName}&_=${Date.now()}`;
+
+        const timeout = setTimeout(() => {
+          cleanup();
+          setSyncStatus("Timeout", "warn");
+          resolve(false);
+        }, 9000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[cbName];
+          script.remove();
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          if (data && data.ok && Array.isArray(data.employeesSnapshot)) {
+            const remote = normalizeSnapshot(data.employeesSnapshot);
+            const localStr = JSON.stringify(employeesSnapshot);
+            const remoteStr = JSON.stringify(remote);
+            if (localStr !== remoteStr) {
+              employeesSnapshot = remote;
+              saveLocalSnapshot(data.updatedAt || new Date().toISOString());
+              renderAll();
+            } else if (data.updatedAt) {
+              localStorage.setItem(STORAGE_KEY_UPDATED, data.updatedAt);
+            }
+            setSyncStatus("Synced", "ok");
+            resolve(true);
+          } else {
+            setSyncStatus("Unexpected", "warn");
+            resolve(false);
+          }
+        };
+
+        script.onerror = () => {
+          cleanup();
+          setSyncStatus("Pull Error", "err");
+          resolve(false);
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    function calcDaysBetween(startDateStr, endDateObj = new Date()) {
+      if (!startDateStr) return 0;
+      const start = new Date(startDateStr + "T00:00:00");
+      if (Number.isNaN(start.getTime())) return 0;
+      const end = new Date(endDateObj.getFullYear(), endDateObj.getMonth(), endDateObj.getDate());
+      const diffMs = end.getTime() - start.getTime();
+      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      return Math.max(1, diffDays + 1);
+    }
+
+    function formatDateEn(dateObjOrStr = new Date()) {
+      const d = dateObjOrStr instanceof Date ? dateObjOrStr : new Date(dateObjOrStr);
+      if (Number.isNaN(d.getTime())) return String(dateObjOrStr || "-");
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function normalizeDateTextToEn(str) {
+      const raw = String(str || "").trim();
+      if (!raw) return "-";
+      const arDigits = raw.replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 1632));
+      const m = arDigits.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m) {
+        return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+      }
+      return arDigits;
+    }
+
+    function buildSettlementText(emp, netBalance, settledCount, settleDateObj = new Date()) {
+      const startDate = emp.startDate || "-";
+      const endDate = formatDateEn(settleDateObj);
+      const daysCount = calcDaysBetween(emp.startDate, settleDateObj);
+      const txNet = calcBalance(emp.archive, emp);
+      const cashAbs = Math.abs(txNet).toFixed(2);
+      const cashLabel = txNet < 0 ? `سحب ${cashAbs}` : (txNet > 0 ? `إيداع ${cashAbs}` : `0.00`);
+      const accrued = getAccruedSalary(emp, settleDateObj);
+      const absNet = Math.abs(Number(netBalance) || 0).toFixed(2);
+      const positionText = netBalance < 0 ? `عليه ${absNet}` : (netBalance > 0 ? `له ${absNet}` : `متزن ${absNet}`);
+      return `تسوية مالية من تاريخ ${startDate} إلى تاريخ ${endDate} بإجمالي عدد أيام ${daysCount} يوم بقيمة ${accrued.toFixed(2)} والواصل نقدًا ${cashLabel} والموقف المالي ${positionText}`;
+    }
+
+    // تسوية كل عمليات الموظف في سطر واحد والاحتفاظ به في الأعلى كصدر تسوية
+    window.settleEmployee = function(employeeId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+
+      const archive = Array.isArray(emp.archive) ? emp.archive : [];
+      if (!archive.length) {
+        alert("لا توجد عمليات لتسويتها لهذا الموظف.");
+        return;
+      }
+
+      const nowObj = new Date();
+      const txCount = archive.length;
+      const dailySalary = getDailySalary(emp);
+      const accruedSalary = getAccruedSalary(emp, nowObj);
+      const openingBalance = Number(emp.openingBalance) || 0;
+      const txNet = calcBalance(archive, emp);
+      const netBalance = openingBalance + accruedSalary + txNet;
+      const daysCount = calcDaysBetween(emp.startDate, nowObj);
+      const statusLabel = netBalance > 0 ? "له" : (netBalance < 0 ? "عليه" : "متزن");
+      const isParty = isPartyEntity(emp);
+      const ok = confirm(
+        isParty
+          ? (
+              `تسوية "${emp.name}" (${txCount} عملية):\n` +
+              `صافي المعاملات (سحب/إيداع): ${txNet.toFixed(2)}\n` +
+              `الموقف المالي النهائي: ${Math.abs(netBalance).toFixed(2)} (${statusLabel})`
+            )
+          : (
+              `تسوية "${emp.name}" (${txCount} عملية):\n` +
+              `الراتب الشهري: ${Number(emp.salary || 0).toFixed(2)} | قيمة اليوم (÷30): ${dailySalary.toFixed(2)}\n` +
+              `المستحق لعدد أيام العمل (${daysCount} يوم): ${accruedSalary.toFixed(2)}\n` +
+              `الواصل نقدًا (صافي سحب/إيداع): ${txNet.toFixed(2)}\n` +
+              `الموقف المالي النهائي: ${Math.abs(netBalance).toFixed(2)} (${statusLabel})`
+            )
+      );
+      if (!ok) return;
+
+      const nowDate = nowObj.toLocaleString("ar-EG");
+      const settlementText = buildSettlementText(emp, netBalance, txCount, nowObj);
+      const settlementRecord = {
+        id: "settle_" + uid(),
+        date: nowDate,
+        type: "settlement",
+        amount: netBalance,
+        settledCount: txCount,
+        startDate: emp.startDate || "",
+        endDateLabel: formatDateEn(nowObj),
+        daysCount,
+        accruedSalary,
+        txNet,
+        openingBalance,
+        note: settlementText
+      };
+
+      const updated = employeesSnapshot.map(item => {
+        if (item.id !== employeeId) return item;
+        const nextSettlements = [settlementRecord, ...(item.settlements || [])];
+        return {
+          ...item,
+          startDate: "",
+          settlements: nextSettlements,
+          openingBalance: netBalance,
+          archive: [],
+          balance: netBalance
+        };
+      });
+
+      commitSnapshot(updated, true);
+    };
+
+    window.deleteEmployee = function(employeeId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      const label = isPartyEntity(emp) ? `"${emp.name}"` : `الموظف "${emp.name}"`;
+      const ok = confirm(`هل أنت متأكد من حذف ${label} وكل معاملاته في الأرشيف؟`);
+      if (!ok) return;
+
+      const updated = employeesSnapshot.filter(e => e.id !== employeeId);
+      if (currentArchiveEmpId === employeeId) {
+        closeModal("archiveModal");
+        currentArchiveEmpId = null;
+      }
+      commitSnapshot(updated, true);
+    };
+
+    window.deleteArchiveTx = function(employeeId, txId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      const tx = emp && Array.isArray(emp.archive) ? emp.archive.find(t => t.id === txId) : null;
+      const txSummary = tx
+        ? `العملية: ${tx.type === "debit" ? "سحب" : "إيداع"} ${Number(tx.amount || 0).toFixed(2)} (${tx.note || "بدون بيان"})`
+        : "هذه العملية";
+
+      requestSecurityConfirm({
+        title: "تأمين حذف معاملة",
+        desc: `أنت على وشك حذف ${txSummary} من أرشيف ${emp ? emp.name : "الموظف"}.`,
+        confirmLabel: "تأكيد الحذف",
+        onConfirm: () => {
+          const updated = employeesSnapshot.map(item => {
+            if (item.id !== employeeId) return item;
+            const nextArchive = (item.archive || []).filter(t => t.id !== txId);
+            return {
+              ...item,
+              archive: nextArchive,
+              balance: calcBalance(nextArchive, { ...item, archive: nextArchive })
+            };
+          });
+          commitSnapshot(updated, true);
+        }
+      });
+    };
+
+    window.openEditArchiveTx = function(employeeId, txId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      const tx = (emp.archive || []).find(t => t.id === txId);
+      if (!tx) return;
+      const editTypeSel = $("editTxType");
+      if (editTypeSel) {
+        editTypeSel.innerHTML = usesTradeTxLabels(emp)
+          ? `<option value="debit">مشتريات (-)</option><option value="credit">مدفوعات (+)</option>`
+          : `<option value="debit">سحب (-)</option><option value="credit">إيداع (+)</option>`;
+      }
+      $("editTxEmpId").value = employeeId;
+      $("editTxId").value = txId;
+      $("editTxTitle").textContent = `تعديل معاملة: ${emp.name}`;
+      $("editTxType").value = tx.type === "credit" ? "credit" : "debit";
+      $("editTxAmount").value = Math.abs(Number(tx.amount || 0)).toFixed(2);
+      $("editTxNote").value = tx.note || "";
+      openModal("editTxModal");
+      setTimeout(() => $("editTxAmount").focus(), 50);
+    };
+
+    $("editTxForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empId = $("editTxEmpId").value;
+      const txId = $("editTxId").value;
+      const nextType = $("editTxType").value === "credit" ? "credit" : "debit";
+      const nextAmount = Number($("editTxAmount").value);
+      const nextNote = $("editTxNote").value.trim();
+      if (!empId || !txId || !nextAmount || nextAmount <= 0) return;
+
+      const updated = employeesSnapshot.map(item => {
+        if (item.id !== empId) return item;
+        const nextArchive = (item.archive || []).map(tx => {
+          if (tx.id !== txId) return tx;
+          const updatedNote = tx.isOpening
+            ? `رصيد افتتاحي (${nextType === "debit" ? "عليه" : "له"})`
+            : nextNote;
+          return {
+            ...tx,
+            type: nextType,
+            amount: nextAmount,
+            note: updatedNote
+          };
+        });
+        return {
+          ...item,
+          archive: nextArchive,
+          balance: calcBalance(nextArchive, { ...item, archive: nextArchive })
+        };
+      });
+
+      closeModal("editTxModal");
+      commitSnapshot(updated, true);
+    });
+
+    function buildArchiveWhatsAppText(emp) {
+      const archive = Array.isArray(emp.archive) ? emp.archive : [];
+      const balance = formatBalanceWithStatus(getEffectiveBalance(emp)).text;
+      const latestSettle = (emp.settlements && emp.settlements[0]) || null;
+      const archLabel = isPartyEntity(emp) ? "أرشيف" : "أرشيف الموظف";
+      const lines = [
+        `📋 *${archLabel} - X - Mart*`,
+        `👤 الاسم: ${emp.name}`,
+        `📅 بداية المدة: ${emp.startDate || "-"}`,
+        `💰 الرصيد الحالي: ${balance}`,
+        `🧾 عدد العمليات: ${archive.length}`
+      ];
+
+      if (latestSettle) {
+        lines.push(`📌 تسوية: ${latestSettle.date} | صافي: ${Number(latestSettle.amount || 0).toFixed(2)}`);
+      }
+      lines.push(`────────────────────`);
+
+      if (!archive.length) {
+        lines.push("لا توجد معاملات مسجلة.");
+      } else {
+        archive.forEach((tx, idx) => {
+          const typeLabel = tx.type === "settlement"
+            ? "تسوية مجمعة"
+            : (tx.type === "debit" ? "سحب (-)" : "إيداع (+)");
+          lines.push(
+            `${idx + 1}. ${tx.date || "-"} | ${typeLabel} | ${Number(tx.amount || 0).toFixed(2)}${tx.note ? ` | ${tx.note}` : ""}`
+          );
+        });
+      }
+      return lines.join("\n");
+    }
+
+    function exportArchivePDF(emp) {
+      const archive = Array.isArray(emp.archive) ? emp.archive : [];
+      const effBalance = getEffectiveBalance(emp);
+      const balanceText = formatBalanceWithStatus(effBalance).text;
+      const latestSettle = (emp.settlements && emp.settlements[0]) || null;
+      const isParty = isPartyEntity(emp);
+
+      let metaHtml = "";
+      if (isParty) {
+        const normalTxs = archive.filter(tx => tx.type !== "settlement");
+        const isRange = partyFilterState && partyFilterState.mode === "range";
+        const filteredTxs = isRange
+          ? normalTxs.filter(tx => {
+              const ymd = parseTxDateToYmd(tx.date);
+              if (!ymd) return true;
+              if (partyFilterState.from && ymd < partyFilterState.from) return false;
+              if (partyFilterState.to && ymd > partyFilterState.to) return false;
+              return true;
+            })
+          : normalTxs;
+
+        let totalPurchases = 0;
+        let totalPayments = 0;
+        filteredTxs.forEach(tx => {
+          const amt = Math.abs(Number(tx.amount) || 0);
+          if (tx.type === "debit") totalPurchases += amt;
+          else if (tx.type === "credit") totalPayments += amt;
+        });
+
+        metaHtml = `
+          <div class="meta meta-party">
+            <span>إجمالي المدفوعات: <strong>${totalPayments.toFixed(2)}</strong></span> &nbsp;|&nbsp;
+            <span>إجمالي المشتريات: <strong>${totalPurchases.toFixed(2)}</strong></span> &nbsp;|&nbsp;
+            <span>الموقف المالي: <strong>${escapeHtml(balanceText)}</strong></span>
+          </div>
+        `;
+      } else {
+        const startDateLabel = emp.startDate || (latestSettle && latestSettle.startDate) || "-";
+        const endDateLabel = formatDateEn(new Date());
+        const accrued = getAccruedSalary(emp);
+        const daysCount = calcDaysBetween(emp.startDate);
+        metaHtml = `
+          <div class="meta meta-emp">
+            تقرير الموظف للفترة من <strong>${escapeHtml(startDateLabel)}</strong> إلى <strong>${escapeHtml(endDateLabel)}</strong>
+            (${daysCount} يوم — مستحق الفترة: <strong>${accrued.toFixed(2)}</strong>) —
+            الموقف المالي: <strong>${escapeHtml(balanceText)}</strong>
+          </div>
+        `;
+      }
+
+      const rowsHtml = archive.length
+        ? archive.map(tx => {
+            const typeLabel = tx.type === "settlement"
+              ? "تسوية مجمعة"
+              : (tx.type === "debit"
+                  ? (usesTradeTxLabels(emp) ? "مشتريات (-)" : "سحب (-)")
+                  : (usesTradeTxLabels(emp) ? "مدفوعات (+)" : "إيداع (+)"));
+            return `
+              <tr>
+                <td><strong dir="ltr" style="unicode-bidi:isolate;">${escapeHtml(formatArchiveDateEn(tx.date))}</strong></td>
+                <td>${typeLabel}</td>
+                <td>${Math.abs(Number(tx.amount || 0)).toFixed(2)}</td>
+                <td>${escapeHtml(tx.note || "-")}</td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="4" style="text-align:center;">لا توجد معاملات</td></tr>`;
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("يرجى السماح بالنوافذ المنبثقة لتصدير PDF.");
+        return;
+      }
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>أرشيف ${escapeHtml(emp.name)} - TAM</title>
+          <style>
+            @page { margin: 16mm; }
+            body { font-family: Tahoma, Arial, sans-serif; padding: 20px; color: #111827; }
+            .pdf-header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 16px;
+              padding: 12px 16px;
+              margin-bottom: 14px;
+              border-radius: 12px;
+              background: linear-gradient(135deg, #431407 0%, #9a3412 55%, #c2410c 100%);
+              color: #fff7ed;
+              border: 1px solid #fed7aa;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            .pdf-logo-wrap {
+              display: inline-flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 2px;
+              padding: 6px 14px;
+              border-radius: 10px;
+              background: rgba(255, 251, 235, 0.1);
+              border: 1px solid rgba(253, 224, 71, 0.45);
+            }
+            .pdf-logo-mark {
+              font-size: 24px;
+              font-weight: 900;
+              letter-spacing: 6px;
+              line-height: 1;
+              direction: ltr;
+              unicode-bidi: isolate;
+              color: #fde68a;
+              border-bottom: 2px solid #fde047;
+              padding-bottom: 3px;
+            }
+            .pdf-logo-sub {
+              font-size: 9px;
+              letter-spacing: 0.7px;
+              color: #ffedd5;
+              direction: ltr;
+              unicode-bidi: isolate;
+            }
+            h1 { margin: 0; font-size: 18px; color: #ffffff; }
+            .meta {
+              margin-bottom: 12px;
+              padding: 10px 14px;
+              border-radius: 8px;
+              background: #fff7ed;
+              border: 1px solid #fed7aa;
+              font-size: 14px;
+              color: #1f2937;
+              line-height: 1.7;
+            }
+            .settle { background: #eff6ff; border: 1px solid #93c5fd; padding: 10px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; }
+            table { width: 100%; border-collapse: collapse; font-size: 13px; }
+            th, td { border: 1px solid #cbd5e1; border-left: 1.5px solid #94a3b8; padding: 8px 10px; text-align: right; }
+            th { background: #f1f5f9; }
+          </style>
+        </head>
+        <body>
+          <div class="pdf-header">
+            <div class="pdf-logo-wrap" aria-label="TAM">
+              <div class="pdf-logo-mark">TAM</div>
+              <div class="pdf-logo-sub">directed by taher wanees</div>
+            </div>
+            <h1>أرشيف: ${escapeHtml(emp.name)}</h1>
+          </div>
+          ${metaHtml}
+          ${latestSettle ? `<div class="settle"><strong>تسوية:</strong> ${escapeHtml(latestSettle.note || "")} — بتاريخ ${escapeHtml(latestSettle.date || "")}</div>` : ""}
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>النوع</th>
+                <th>القيمة</th>
+                <th>البيان</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <script>window.onload = () => { window.print(); };<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    window.toggleSettlementVault = function() {
+      const vault = $("settlementVault");
+      if (!vault) return;
+      vault.classList.toggle("open");
+      const arrow = $("settlementVaultArrow");
+      if (arrow) arrow.textContent = vault.classList.contains("open") ? "▴" : "▾";
+    };
+
+    window.toggleSettlementItem = function(el) {
+      if (el) el.classList.toggle("expanded");
+    };
+
+    window.openArchive = function(employeeId) {
+      currentArchiveEmpId = employeeId;
+      renderArchiveModal(employeeId);
+      openModal("archiveModal");
+    };
+
+    function parseTxDateToYmd(dateStr) {
+      const raw = String(dateStr || "").trim();
+      if (!raw) return "";
+      const parsed = new Date(raw);
+      if (!Number.isNaN(parsed.getTime())) {
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, "0");
+        const d = String(parsed.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+      const norm = raw.replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 1632));
+      const m = norm.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (m) {
+        const d = m[1].padStart(2, "0");
+        const mo = m[2].padStart(2, "0");
+        return `${m[3]}-${mo}-${d}`;
+      }
+      return "";
+    }
+
+    let partyFilterState = { mode: "all", from: "", to: "", scope: "both" };
+    let partyFilterBound = false;
+
+    function bindPartyFilterControls() {
+      if (partyFilterBound) return;
+      partyFilterBound = true;
+      const modeEl = $("partyRangeMode");
+      const fromEl = $("partyDateFrom");
+      const toEl = $("partyDateTo");
+      const scopeEl = $("partyCalcScope");
+      if (!modeEl || !fromEl || !toEl || !scopeEl) return;
+
+      const sync = () => {
+        partyFilterState.mode = modeEl.value || "all";
+        partyFilterState.from = fromEl.value || "";
+        partyFilterState.to = toEl.value || "";
+        partyFilterState.scope = scopeEl.value || "both";
+        const isRange = partyFilterState.mode === "range";
+        if ($("partyFromWrap")) $("partyFromWrap").style.display = isRange ? "" : "none";
+        if ($("partyToWrap")) $("partyToWrap").style.display = isRange ? "" : "none";
+        if (currentArchiveEmpId) renderArchiveModal(currentArchiveEmpId);
+      };
+
+      modeEl.addEventListener("change", sync);
+      fromEl.addEventListener("change", sync);
+      toEl.addEventListener("change", sync);
+      scopeEl.addEventListener("change", sync);
+    }
+
+    function renderArchiveModal(employeeId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      bindPartyFilterControls();
+      const balance = getEffectiveBalance(emp);
+      const balInfo = formatBalanceWithStatus(balance);
+      $("archiveTitle").textContent = `أرشيف: ${emp.name}`;
+
+      const arch = Array.isArray(emp.archive) ? emp.archive : [];
+      let normalTxs = arch.filter(tx => tx.type !== "settlement");
+
+      const partySummary = $("partyArchiveSummary");
+      const partyEvalDd = $("partyEvalDropdown");
+      if (partySummary) {
+        if (isPartyEntity(emp)) {
+          if (partyEvalDd) partyEvalDd.style.display = "";
+          const isRange = partyFilterState.mode === "range";
+          if ($("partyFromWrap")) $("partyFromWrap").style.display = isRange ? "" : "none";
+          if ($("partyToWrap")) $("partyToWrap").style.display = isRange ? "" : "none";
+
+          const filteredTxs = isRange
+            ? normalTxs.filter(tx => {
+                const ymd = parseTxDateToYmd(tx.date);
+                if (!ymd) return true;
+                if (partyFilterState.from && ymd < partyFilterState.from) return false;
+                if (partyFilterState.to && ymd > partyFilterState.to) return false;
+                return true;
+              })
+            : normalTxs;
+
+          let totalDebit = 0;
+          let totalCredit = 0;
+          filteredTxs.forEach(tx => {
+            const amt = Math.abs(Number(tx.amount) || 0);
+            if (tx.type === "debit") totalDebit += amt;
+            else if (tx.type === "credit") totalCredit += amt;
+          });
+          const netVal = totalCredit - totalDebit;
+          const netInfo = formatBalanceWithStatus(netVal);
+
+          $("partyTotalDebit").textContent = totalDebit.toFixed(2);
+          $("partyTotalCredit").textContent = totalCredit.toFixed(2);
+          $("partyTotalNet").textContent = netInfo.text;
+
+          const scope = partyFilterState.scope || "both";
+          if ($("partyDebitBadge")) $("partyDebitBadge").style.display = (scope === "both" || scope === "debit") ? "" : "none";
+          if ($("partyCreditBadge")) $("partyCreditBadge").style.display = (scope === "both" || scope === "credit") ? "" : "none";
+          if ($("partyNetBadge")) $("partyNetBadge").style.display = (scope === "both" || scope === "net") ? "" : "none";
+
+          normalTxs = filteredTxs;
+          partySummary.classList.add("visible");
+        } else {
+          if (partyEvalDd) partyEvalDd.style.display = "none";
+        }
+        partySummary.classList.add("visible");
+      }
+
+      const vault = $("settlementVault");
+      const vaultList = $("settlementVaultList");
+      const countBadge = $("settlementCountBadge");
+      const settlements = Array.isArray(emp.settlements) ? emp.settlements : [];
+      if (settlements.length) {
+        const wasOpen = vault.classList.contains("open");
+        vault.className = "settlement-vault visible" + (wasOpen ? " open" : "");
+        if (countBadge) countBadge.textContent = `(${settlements.length})`;
+        const arrow = $("settlementVaultArrow");
+        if (arrow) arrow.textContent = wasOpen ? "▴" : "▾";
+        vaultList.innerHTML = settlements.map(st => {
+          const fullText = escapeHtml(st.note || "تسوية مالية");
+          return `
+            <div class="settlement-row">
+              <div class="settlement-item-line" title="اضغط لفرد نص التسوية كاملاً" onclick="toggleSettlementItem(this)">${fullText}</div>
+              <div class="settlement-dots-wrap">
+                <button class="settlement-dots-btn" type="button" aria-label="خيارات التسوية" onclick="toggleSettlementMenu(event, '${emp.id}', '${st.id}')">⋮</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        vault.className = "settlement-vault";
+        if (countBadge) countBadge.textContent = "";
+        vaultList.innerHTML = "";
+      }
+
+      const archive = Array.isArray(emp.archive) ? emp.archive : [];
+      const tbody = $("archiveTbody");
+      if (!archive.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;">لا توجد معاملات في الأرشيف.</td></tr>`;
+      } else {
+        if (!normalTxs.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;">لا توجد معاملات في الأرشيف.</td></tr>`;
+        } else {
+          tbody.innerHTML = normalTxs.map(tx => {
+            const typeLabel = tx.type === "debit" ? (usesTradeTxLabels(emp) ? "مشتريات (-)" : "سحب (-)") : (usesTradeTxLabels(emp) ? "مدفوعات (+)" : "إيداع (+)");
+            const amtNum = Number(tx.amount || 0);
+            return `
+              <tr>
+                <td>${escapeHtml(tx.date || "-")}</td>
+                <td>${typeLabel}</td>
+                <td>${Math.abs(amtNum).toFixed(2)}</td>
+                <td>${escapeHtml(tx.note || "-")}</td>
+                <td>
+                  <div class="tx-dots-wrap">
+                    <button class="tx-dots-btn" type="button" aria-label="خيارات المعاملة" onclick="toggleTxRowMenu(event, '${emp.id}', '${tx.id}')">⋮</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join("");
+        }
+      }
+
+      $("exportPdfBtn").onclick = () => exportArchivePDF(emp);
+      const expDd = $("exportShareDropdown");
+      const waVaultList = $("waArchiveVaultList");
+      const waVaultToggle = $("waArchiveVaultToggleBtn");
+      const waVaultArrow = $("waArchiveVaultArrow");
+      const waSendAllBtn = $("waSendAllCurrentTextBtn");
+
+      const sendWaText = (rawText) => {
+        const encoded = encodeURIComponent(rawText);
+        window.open(`https://wa.me/?text=${encoded}`, "_blank");
+      };
+
+      const origExportPdf = () => exportArchivePDF(emp);
+      $("exportPdfBtn").onclick = (ev) => {
+        ev.stopPropagation();
+        if (expDd) expDd.open = false;
+        origExportPdf();
+      };
+
+      const buildCurrentTxOnlyText = () => {
+        const txList = normalTxs;
+        const headerLabel = isPartyEntity(emp) ? "المعاملات الحالية" : "المعاملات الحالية للموظف";
+        const lines = [
+          `📝 *${headerLabel} - X - Mart*`,
+          `👤 الاسم: ${emp.name}`,
+          `💰 الموقف المالي: ${balInfo.text}`,
+          `🧾 عدد المعاملات: ${txList.length}`,
+          `────────────────────`
+        ];
+        if (!txList.length) {
+          lines.push("لا توجد معاملات حالية.");
+        } else {
+          txList.forEach((tx, idx) => {
+            const typeLabel = tx.type === "debit"
+              ? (usesTradeTxLabels(emp) ? "مشتريات (-)" : "سحب (-)")
+              : (usesTradeTxLabels(emp) ? "مدفوعات (+)" : "إيداع (+)");
+            lines.push(
+              `${idx + 1}. ${tx.date || "-"} | ${typeLabel} | ${Math.abs(Number(tx.amount || 0)).toFixed(2)}${tx.note ? ` | ${tx.note}` : ""}`
+            );
+          });
+        }
+        return lines.join("\n");
+      };
+
+      const buildSettlementArchiveText = (st, idx) => {
+        const noteText = String((st && st.note) || `تسوية #${idx + 1}`).trim();
+        const personLabel = isPartyEntity(emp) ? "الاسم" : "الموظف";
+        const dateLabel = (st && (st.date || st.endDateLabel)) ? ` (${st.date || st.endDateLabel})` : "";
+        return `🗄️ *تسوية أرشيف - X - Mart*\n👤 ${personLabel}: ${emp.name}\n📌 التسوية رقم ${idx + 1}${dateLabel}: ${noteText}`;
+      };
+
+      if (waVaultList) {
+        if (!settlements.length) {
+          waVaultList.innerHTML = `<div class="muted" style="padding:8px 14px;font-size:0.78rem;">لا توجد أرشيفات محفوظة في المخزن.</div>`;
+        } else {
+          waVaultList.innerHTML = settlements.map((st, idx) => {
+            const label = st.note || `تسوية #${idx + 1} - ${st.date || ""}`;
+            return `<button type="button" data-settle-idx="${idx}" title="${escapeHtml(label)}">${idx + 1}. ${escapeHtml(label)}</button>`;
+          }).join("");
+          waVaultList.querySelectorAll("button[data-settle-idx]").forEach(btn => {
+            btn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              const idx = Number(btn.getAttribute("data-settle-idx"));
+              const st = settlements[idx];
+              if (!st) return;
+              if (expDd) expDd.open = false;
+              sendWaText(buildSettlementArchiveText(st, idx));
+            });
+          });
+        }
+      }
+
+      if (waVaultToggle) {
+        waVaultToggle.onclick = (ev) => {
+          ev.stopPropagation();
+          if (!waVaultList) return;
+          const isOpen = waVaultList.classList.toggle("open");
+          if (waVaultArrow) waVaultArrow.textContent = isOpen ? "▴" : "▾";
+        };
+      }
+
+      if (waSendAllBtn) {
+        waSendAllBtn.onclick = (ev) => {
+          ev.stopPropagation();
+          if (expDd) expDd.open = false;
+          sendWaText(buildCurrentTxOnlyText());
+        };
+      }
+    }
+
+    const STORAGE_KEY_PIN = "xmart_security_pin_v1";
+    let pendingSecurityAction = null;
+
+    function getSecurityPin() {
+      return (localStorage.getItem(STORAGE_KEY_PIN) || "1234").trim();
+    }
+
+    function requestSecurityConfirm({ title, desc, confirmLabel = "تأكيد وتنفيذ", onConfirm }) {
+      pendingSecurityAction = onConfirm;
+      $("securityTitle").textContent = title || "تأكيد عملية حساسة";
+      $("securityDesc").textContent = desc || "يرجى إدخال رمز الأمان للمتابعة.";
+      $("securityConfirmBtn").textContent = confirmLabel;
+      $("securityPinInput").value = "";
+      $("securityDoubleCheck").checked = false;
+      $("securityError").style.display = "none";
+      openModal("securityModal");
+      setTimeout(() => $("securityPinInput").focus(), 50);
+    }
+
+    function verifyAndRunSecurityAction() {
+      const pinVal = $("securityPinInput").value.trim();
+      const checked = $("securityDoubleCheck").checked;
+      const expectedPin = getSecurityPin();
+      const isValidPin = pinVal === expectedPin || pinVal === "تأكيد";
+
+      if (!isValidPin) {
+        $("securityError").textContent = "رمز الأمان غير صحيح (أدخل الرمز الصحيح أو كلمة: تأكيد).";
+        $("securityError").style.display = "block";
+        return;
+      }
+      if (!checked) {
+        $("securityError").textContent = "يرجى تفعيل خانة الإقرار أولاً.";
+        $("securityError").style.display = "block";
+        return;
+      }
+
+      const fn = pendingSecurityAction;
+      pendingSecurityAction = null;
+      closeModal("securityModal");
+      if (typeof fn === "function") fn();
+    }
+
+    $("securityConfirmBtn").addEventListener("click", verifyAndRunSecurityAction);
+    $("securityCancelBtn").addEventListener("click", () => {
+      pendingSecurityAction = null;
+      closeModal("securityModal");
+    });
+    $("securityPinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        verifyAndRunSecurityAction();
+      }
+    });
+
+
+    function closeAllDropdownsExcept(exceptEl = null) {
+      const dd = $("dropdownMenu");
+      if (dd && dd !== exceptEl) dd.classList.remove("open");
+
+      const insSub = $("insertSubmenuList");
+      if (insSub && insSub !== exceptEl) insSub.classList.remove("open");
+      const insArr = $("insertSubmenuArrow");
+      if (insArr && (!insSub || !insSub.classList.contains("open"))) insArr.textContent = "▾";
+
+      const catMenu = $("catFilterMenu");
+      if (catMenu && catMenu !== exceptEl) {
+        catMenu.classList.remove("open");
+        const catBtn = $("catFilterBtn");
+        if (catBtn) catBtn.setAttribute("aria-expanded", "false");
+      }
+
+      document.querySelectorAll(".cat-dots-menu.open").forEach(m => {
+        if (m !== exceptEl) m.classList.remove("open");
+      });
+
+      const waWrap = $("waDropdownWrap");
+      if (waWrap && waWrap !== exceptEl) {
+        waWrap.classList.remove("open");
+        const waBtn = $("sendWhatsAppBtn");
+        if (waBtn) waBtn.setAttribute("aria-expanded", "false");
+      }
+
+      const waSub = $("waArchiveVaultList");
+      if (waSub && waSub !== exceptEl) {
+        waSub.classList.remove("open");
+        const waArr = $("waArchiveVaultArrow");
+        if (waArr) waArr.textContent = "▾";
+      }
+
+      if (txFloatingMenu && txFloatingMenu !== exceptEl) closeTxRowMenu();
+      if (settlementFloatingMenu && settlementFloatingMenu !== exceptEl) closeSettlementMenu();
+
+      const empMenu = $("empFloatingMenu");
+      if (empMenu && empMenu !== exceptEl) {
+        empMenu.classList.remove("open");
+        activeMenuEmpId = null;
+      }
+
+      const empSub = $("empEditDataSubmenu");
+      if (empSub && empSub !== exceptEl) {
+        empSub.classList.remove("open");
+        const arr = $("empMenuEditDataArrow");
+        if (arr) arr.textContent = "▾";
+      }
+
+      const partyEval = $("partyEvalDropdown");
+      if (partyEval && partyEval !== exceptEl) partyEval.open = false;
+
+      const exportShare = $("exportShareDropdown");
+      if (exportShare && exportShare !== exceptEl) exportShare.open = false;
+    }
+
+    function openModal(id) { $(id).classList.add("open"); }
+    function closeModal(id) { $(id).classList.remove("open"); }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["archiveModal", "themeModal", "addEmpModal", "addCategoryModal", "editCategoryModal", "editSalaryModal", "editNameModal", "editStartDateModal", "editTxModeModal", "editEmpCategoryModal", "editTxModal", "editSettlementModal", "syncModal", "securityModal"].forEach(id => {
+          closeModal(id);
+          if (id === "archiveModal") currentArchiveEmpId = null;
+        });
+      }
+    });
+
+    $("dropdownMenu").addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+    $("menuBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const dd = $("dropdownMenu");
+      const willOpen = !dd.classList.contains("open");
+      closeAllDropdownsExcept(willOpen ? dd : null);
+      dd.classList.toggle("open", willOpen);
+    });
+    document.addEventListener("click", () => {
+      $("dropdownMenu").classList.remove("open");
+      const insSub = $("insertSubmenuList");
+      if (insSub) insSub.classList.remove("open");
+      const insArr = $("insertSubmenuArrow");
+      if (insArr) insArr.textContent = "▾";
+      const catMenu = $("catFilterMenu");
+      if (catMenu) catMenu.classList.remove("open");
+      const catBtn = $("catFilterBtn");
+      if (catBtn) catBtn.setAttribute("aria-expanded", "false");
+      document.querySelectorAll(".cat-dots-menu.open").forEach(m => m.classList.remove("open"));
+      const waWrap = $("waDropdownWrap");
+      if (waWrap) {
+        waWrap.classList.remove("open");
+        const waBtn = $("sendWhatsAppBtn");
+        if (waBtn) waBtn.setAttribute("aria-expanded", "false");
+      }
+      const waSub = $("waArchiveVaultList");
+      if (waSub) waSub.classList.remove("open");
+      const waArr = $("waArchiveVaultArrow");
+      if (waArr) waArr.textContent = "▾";
+      closeTxRowMenu();
+      closeSettlementMenu();
+      $("empFloatingMenu").classList.remove("open");
+      const sub = $("empEditDataSubmenu");
+      if (sub) sub.classList.remove("open");
+      const arr = $("empMenuEditDataArrow");
+      if (arr) arr.textContent = "▾";
+      activeMenuEmpId = null;
+    });
+    let activeMenuEmpId = null;
+
+    window.toggleEmpMenu = function(evt, employeeId) {
+      evt.stopPropagation();
+      const menu = $("empFloatingMenu");
+      if (activeMenuEmpId === employeeId && menu.classList.contains("open")) {
+        menu.classList.remove("open");
+        activeMenuEmpId = null;
+        return;
+      }
+      closeAllDropdownsExcept(menu);
+      activeMenuEmpId = employeeId;
+      const empObj = employeesSnapshot.find(e => e.id === employeeId);
+      const isParty = isPartyEntity(empObj);
+      const editDataBtn = $("empMenuEditDataBtn");
+      if (editDataBtn) {
+        editDataBtn.firstElementChild.textContent = isParty ? "تعديل البيانات" : "تعديل بيانات الموظف";
+      }
+      const salaryBtn = $("empMenuSalaryBtn");
+      if (salaryBtn) salaryBtn.style.display = isParty ? "none" : "";
+      const startDateBtn = $("empMenuStartDateBtn");
+      if (startDateBtn) startDateBtn.style.display = "";
+      const archBtn = $("empMenuArchiveBtn");
+      if (archBtn) archBtn.textContent = isParty ? "الأرشيف" : "أرشيف الموظف";
+      const delBtn = $("empMenuDeleteBtn");
+      if (delBtn) delBtn.textContent = isParty ? "حذف" : "حذف موظف";
+      const rect = evt.currentTarget.getBoundingClientRect();
+      menu.classList.add("open");
+      const menuRect = menu.getBoundingClientRect();
+      const topPos = Math.min(window.innerHeight - menuRect.height - 8, rect.bottom + 6);
+      const leftPos = Math.max(8, Math.min(window.innerWidth - menuRect.width - 8, rect.right - menuRect.width));
+      menu.style.top = Math.max(8, topPos) + "px";
+      menu.style.left = leftPos + "px";
+    };
+
+    $("empMenuArchiveBtn").addEventListener("click", () => {
+      const id = activeMenuEmpId;
+      $("empFloatingMenu").classList.remove("open");
+      if (id) openArchive(id);
+    });
+
+    $("empMenuSalaryBtn").addEventListener("click", () => {
+      const id = activeMenuEmpId;
+      $("empFloatingMenu").classList.remove("open");
+      $("empEditDataSubmenu").classList.remove("open");
+      $("empMenuEditDataArrow").textContent = "▾";
+      if (id) openEditSalary(id);
+    });
+
+    $("empMenuEditDataBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const sub = $("empEditDataSubmenu");
+      const arr = $("empMenuEditDataArrow");
+      const isOpen = sub.classList.toggle("open");
+      if (arr) arr.textContent = isOpen ? "▴" : "▾";
+      // Reposition menu if it overflows viewport bottom
+      const menu = $("empFloatingMenu");
+      const menuRect = menu.getBoundingClientRect();
+      if (menuRect.bottom > window.innerHeight - 8) {
+        menu.style.top = Math.max(8, window.innerHeight - menuRect.height - 8) + "px";
+      }
+    });
+
+    $("empMenuEditNameBtn").addEventListener("click", () => {
+      const id = activeMenuEmpId;
+      $("empFloatingMenu").classList.remove("open");
+      $("empEditDataSubmenu").classList.remove("open");
+      $("empMenuEditDataArrow").textContent = "▾";
+      if (id) openEditName(id);
+    });
+
+    $("empMenuTxModeBtn").addEventListener("click", () => {
+      const id = activeMenuEmpId;
+      $("empFloatingMenu").classList.remove("open");
+      $("empEditDataSubmenu").classList.remove("open");
+      $("empMenuEditDataArrow").textContent = "▾";
+      if (id) openEditTxMode(id);
+    });
+
+    $("empMenuCategoryBtn").addEventListener("click", () => {
+      const id = activeMenuEmpId;
+      $("empFloatingMenu").classList.remove("open");
+      $("empEditDataSubmenu").classList.remove("open");
+      $("empMenuEditDataArrow").textContent = "▾";
+      if (id) openEditEmpCategory(id);
+    });
+
+    $("empMenuStartDateBtn").addEventListener("click", () => {
+      const id = activeMenuEmpId;
+      $("empFloatingMenu").classList.remove("open");
+      $("empEditDataSubmenu").classList.remove("open");
+      $("empMenuEditDataArrow").textContent = "▾";
+      if (id) openEditStartDate(id);
+    });
+
+    $("empMenuSettleBtn").addEventListener("click", () => {
+      const id = activeMenuEmpId;
+      $("empFloatingMenu").classList.remove("open");
+      if (id) settleEmployee(id);
+    });
+
+    let activeTxMenuKey = "";
+    let txFloatingMenu = null;
+
+    function ensureTxFloatingMenu() {
+      if (txFloatingMenu) return txFloatingMenu;
+      const menu = document.createElement("div");
+      menu.id = "txFloatingMenu";
+      menu.className = "tx-dots-menu";
+      document.body.appendChild(menu);
+      menu.addEventListener("click", (e) => e.stopPropagation());
+      txFloatingMenu = menu;
+      return menu;
+    }
+
+    function closeTxRowMenu() {
+      if (txFloatingMenu) txFloatingMenu.classList.remove("open");
+      activeTxMenuKey = "";
+    }
+
+    window.sendSingleArchiveTxWhatsApp = function(employeeId, txId) {
+      closeTxRowMenu();
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      const tx = (emp.archive || []).find(t => t.id === txId);
+      if (!tx) return;
+      const typeLabel = tx.type === "debit"
+        ? (usesTradeTxLabels(emp) ? "مشتريات (-)" : "سحب (-)")
+        : (usesTradeTxLabels(emp) ? "مدفوعات (+)" : "إيداع (+)");
+      const amt = Math.abs(Number(tx.amount || 0)).toFixed(2);
+      const lines = [
+        `🧾 *تفاصيل معاملة - X - Mart*`,
+        `👤 الاسم: ${emp.name}`,
+        `📅 التاريخ: ${tx.date || "-"}`,
+        `📌 النوع: ${typeLabel}`,
+        `💰 القيمة: ${amt}`,
+        `📝 البيان: ${tx.note || "-"}`
+      ];
+      window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    };
+
+    window.toggleTxRowMenu = function(evt, employeeId, txId) {
+      evt.stopPropagation();
+      const menu = ensureTxFloatingMenu();
+      const key = `${employeeId}::${txId}`;
+      if (activeTxMenuKey === key && menu.classList.contains("open")) {
+        closeTxRowMenu();
+        return;
+      }
+      closeAllDropdownsExcept(menu);
+      activeTxMenuKey = key;
+      menu.innerHTML = `
+        <button type="button" onclick="closeTxRowMenu(); openEditArchiveTx('${employeeId}', '${txId}')">✏️ تعديل</button>
+        <button type="button" class="danger-item" onclick="closeTxRowMenu(); deleteArchiveTx('${employeeId}', '${txId}')">🗑️ حذف</button>
+        <button type="button" onclick="sendSingleArchiveTxWhatsApp('${employeeId}', '${txId}')">💬 إرسال إلى واتساب</button>
+      `;
+      const rect = evt.currentTarget.getBoundingClientRect();
+      menu.classList.add("open");
+      const menuRect = menu.getBoundingClientRect();
+      const topPos = Math.min(window.innerHeight - menuRect.height - 8, rect.bottom + 4);
+      const leftPos = Math.max(8, Math.min(window.innerWidth - menuRect.width - 8, rect.right - menuRect.width));
+      menu.style.top = Math.max(8, topPos) + "px";
+      menu.style.left = leftPos + "px";
+    };
+
+    let activeSettlementMenuKey = "";
+    let settlementFloatingMenu = null;
+
+    function ensureSettlementFloatingMenu() {
+      if (settlementFloatingMenu) return settlementFloatingMenu;
+      const menu = document.createElement("div");
+      menu.id = "settlementFloatingMenu";
+      menu.className = "settlement-dots-menu";
+      document.body.appendChild(menu);
+      menu.addEventListener("click", (e) => e.stopPropagation());
+      settlementFloatingMenu = menu;
+      return menu;
+    }
+
+    function closeSettlementMenu() {
+      if (settlementFloatingMenu) settlementFloatingMenu.classList.remove("open");
+      activeSettlementMenuKey = "";
+    }
+
+    window.sendSettlementWhatsApp = function(employeeId, settlementId) {
+      closeSettlementMenu();
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      const st = (emp.settlements || []).find(s => s.id === settlementId);
+      if (!st) return;
+      const parsed = parseSettlementFields(st);
+      const startEn = normalizeDateTextToEn(parsed.startDate || emp.startDate || "-");
+      const endEn = normalizeDateTextToEn(parsed.endDateLabel || formatDateEn(new Date()));
+      let rawNote = String(st.note || "");
+      rawNote = rawNote
+        .replace(/(من تاريخ\s+)[^\s]+/, `$1${startEn}`)
+        .replace(/(إلى تاريخ\s+)[^\s]+/, `$1${endEn}`)
+        .replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 1632));
+      const header = isPartyEntity(emp)
+        ? `تسوية: ${emp.name}`
+        : `تسوية الموظف: ${emp.name}`;
+      const payloadText = `${header}\n${rawNote}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(payloadText)}`, "_blank");
+    };
+
+    window.toggleSettlementMenu = function(evt, employeeId, settlementId) {
+      evt.stopPropagation();
+      const menu = ensureSettlementFloatingMenu();
+      const key = `${employeeId}::${settlementId}`;
+      if (activeSettlementMenuKey === key && menu.classList.contains("open")) {
+        closeSettlementMenu();
+        return;
+      }
+      closeAllDropdownsExcept(menu);
+      activeSettlementMenuKey = key;
+      menu.innerHTML = `
+        <button type="button" onclick="closeSettlementMenu(); openEditSettlement('${employeeId}', '${settlementId}')">✏️ تعديل</button>
+        <button type="button" class="danger-item" onclick="closeSettlementMenu(); deleteSettlement('${employeeId}', '${settlementId}')">🗑️ حذف</button>
+        <button type="button" onclick="sendSettlementWhatsApp('${employeeId}', '${settlementId}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><circle cx="12" cy="12" r="10" fill="#25D366"/><path fill="#ffffff" d="M16.6 14.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.1.1-.3 0-.4-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.6 1.1 2.8c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg> إرسال إلى واتساب</button>
+      `;
+      const rect = evt.currentTarget.getBoundingClientRect();
+      menu.classList.add("open");
+      const menuRect = menu.getBoundingClientRect();
+      const topPos = Math.min(window.innerHeight - menuRect.height - 8, rect.bottom + 4);
+      const leftPos = Math.max(8, Math.min(window.innerWidth - menuRect.width - 8, rect.left));
+      menu.style.top = Math.max(8, topPos) + "px";
+      menu.style.left = leftPos + "px";
+    };
+
+        $("empMenuDeleteBtn").addEventListener("click", () => {
+      const id = activeMenuEmpId;
+      $("empFloatingMenu").classList.remove("open");
+      if (id) deleteEmployee(id);
+    });
+
+
+    const STORAGE_KEY_CATEGORIES = "xmart_categories_v1";
+    function normalizeCategories(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw
+        .map(item => {
+          if (typeof item === "string") {
+            const name = item.trim();
+            return name ? { name, kind: "employee" } : null;
+          }
+          if (item && typeof item === "object") {
+            const name = String(item.name || "").trim();
+            if (!name) return null;
+            const kind = item.kind === "party" ? "party" : "employee";
+            return { name, kind };
+          }
+          return null;
+        })
+        .filter(Boolean);
+    }
+    function loadCategories() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_CATEGORIES) || "[]");
+        return normalizeCategories(raw);
+      } catch {
+        return [];
+      }
+    }
+    function getCategoryNames() {
+      return loadCategories().map(c => c.name);
+    }
+    function getCategoryMeta(catName) {
+      const target = String(catName || "").trim();
+      if (!target) return null;
+      return loadCategories().find(c => c.name === target) || null;
+    }
+    function getCategoryKind(catName) {
+      const meta = getCategoryMeta(catName);
+      return meta ? (meta.kind === "party" ? "party" : "employee") : null;
+    }
+    function categoryKindLabel(kind) {
+      return kind === "party" ? "خاص لمورد أو عميل" : "خاص لموظف";
+    }
+    function saveCategories(list) {
+      const normalized = normalizeCategories(list);
+      localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(normalized));
+      renderCategoryFilterMenu();
+      populateEmployeeCategorySelect();
+    }
+    function renderCategoriesList() {
+      const wrap = $("categoriesListWrap");
+      if (!wrap) return;
+      const cats = loadCategories();
+      if (!cats.length) {
+        wrap.innerHTML = `<p class="muted" style="margin:0;">لا توجد تصنيفات مضافة بعد. يجب إضافة تصنيف قبل إدراج أي اسم.</p>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="cat-manage-list">` + cats.map((c, idx) => `
+        <div class="cat-manage-item">
+          <span>${escapeHtml(c.name)} <span class="cat-badge">${escapeHtml(categoryKindLabel(c.kind))}</span></span>
+          <div class="cat-dots-wrap">
+            <button type="button" class="cat-dots-btn" aria-label="إجراءات التصنيف" onclick="toggleCatMenu(event, ${idx})">⋮</button>
+            <div id="catDotsMenu_${idx}" class="cat-dots-menu">
+              <button type="button" onclick="openEditCategory(${idx})">✏️ تعديل التصنيف</button>
+              <button type="button" class="danger-item" onclick="deleteCategory(${idx})">🗑️ حذف التصنيف</button>
+            </div>
+          </div>
+        </div>
+      `).join("") + `</div>`;
+    }
+    window.toggleCatMenu = function(evt, idx) {
+      evt.stopPropagation();
+      const menu = $(`catDotsMenu_${idx}`);
+      const willOpen = menu ? !menu.classList.contains("open") : false;
+      closeAllDropdownsExcept(willOpen ? menu : null);
+      if (menu) menu.classList.toggle("open", willOpen);
+    };
+    window.openEditCategory = function(idx) {
+      const cats = loadCategories();
+      const item = cats[idx];
+      if (!item) return;
+      document.querySelectorAll(".cat-dots-menu.open").forEach(m => m.classList.remove("open"));
+      $("editCategoryIndex").value = String(idx);
+      $("editCategoryInput").value = item.name;
+      if ($("editCategoryKindInput")) $("editCategoryKindInput").value = item.kind || "employee";
+      openModal("editCategoryModal");
+      setTimeout(() => $("editCategoryInput").focus(), 50);
+    };
+    $("editCategoryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idx = Number($("editCategoryIndex").value);
+      const nextName = $("editCategoryInput").value.trim();
+      const nextKind = ($("editCategoryKindInput") ? $("editCategoryKindInput").value : "employee") === "party" ? "party" : "employee";
+      if (!nextName) return;
+      const cats = loadCategories();
+      const oldItem = cats[idx];
+      if (!oldItem) return;
+      const oldName = oldItem.name;
+      if (cats.some((c, i) => i !== idx && c.name === nextName)) {
+        alert("هذا الاسم موجود بالفعل ضمن التصنيفات.");
+        return;
+      }
+      // تحقق من تعارض نوع التصنيف مع الأسماء المرتبطة به
+      const assignedEmps = employeesSnapshot.filter(emp => String(emp.category || "").trim() === oldName);
+      const conflictEmp = assignedEmps.find(emp => {
+        const empKind = isPartyEntity(emp) ? "party" : "employee";
+        return empKind !== nextKind;
+      });
+      if (conflictEmp) {
+        alert(`لا يمكن تغيير نوع التصنيف إلى "${categoryKindLabel(nextKind)}" لأن الاسم "${conflictEmp.name}" مسجل تحته بنوع مختلف.`);
+        return;
+      }
+      cats[idx] = { name: nextName, kind: nextKind };
+      if (selectedCategoryFilter === oldName) {
+        selectedCategoryFilter = nextName;
+      }
+      const nextEmps = employeesSnapshot.map(emp =>
+        String(emp.category || "").trim() === oldName ? { ...emp, category: nextName } : emp
+      );
+      closeModal("editCategoryModal");
+      saveCategories(cats);
+      renderCategoriesList();
+      if (nextEmps.some((emp, i) => emp.category !== employeesSnapshot[i].category)) {
+        commitSnapshot(nextEmps, true);
+      } else {
+        renderAll();
+      }
+    });
+    window.deleteCategory = function(idx) {
+      const cats = loadCategories();
+      const target = cats[idx];
+      if (!target) return;
+      const targetName = target.name;
+      document.querySelectorAll(".cat-dots-menu.open").forEach(m => m.classList.remove("open"));
+      const hasAssigned = employeesSnapshot.some(emp => String(emp.category || "").trim() === targetName);
+      if (hasAssigned) {
+        alert(`لا يمكن حذف التصنيف "${targetName}" لوجود أسماء مرتبطة به. انقلها أولاً إلى تصنيف مناسب.`);
+        return;
+      }
+      const ok = confirm(`هل أنت متأكد من حذف التصنيف "${targetName}"؟`);
+      if (!ok) return;
+      const nextCats = cats.filter((_, i) => i !== idx);
+      if (selectedCategoryFilter === targetName) {
+        selectedCategoryFilter = nextCats[0] ? nextCats[0].name : "";
+      }
+      saveCategories(nextCats);
+      renderCategoriesList();
+      renderAll();
+    };
+
+    $("insertSubmenuBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const sub = $("insertSubmenuList");
+      const dd = $("dropdownMenu");
+      const arr = $("insertSubmenuArrow");
+      const willOpen = !sub.classList.contains("open");
+      closeAllDropdownsExcept(willOpen ? dd : null);
+      if (dd) dd.classList.add("open");
+      sub.classList.toggle("open", willOpen);
+      if (arr) arr.textContent = willOpen ? "▴" : "▾";
+    });
+
+    let selectedCategoryFilter = "";
+    function populateEmployeeCategorySelect(defaultVal = "") {
+      const sel = $("empCategory");
+      if (!sel) return;
+      const entityType = ($("empEntityType") ? $("empEntityType").value : "employee") === "party" ? "party" : "employee";
+      const cats = loadCategories().filter(c => c.kind === entityType);
+      if (!cats.length) {
+        sel.innerHTML = `<option value="">-- لا يوجد تصنيف ${entityType === "party" ? "لمورد أو عميل" : "لموظف"} --</option>`;
+        sel.value = "";
+        return;
+      }
+      sel.innerHTML = `<option value="">-- اختر تصنيفاً --</option>` + cats.map(c =>
+        `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`
+      ).join("");
+      const catNames = cats.map(c => c.name);
+      if (defaultVal && catNames.includes(defaultVal)) {
+        sel.value = defaultVal;
+      } else if (selectedCategoryFilter && catNames.includes(selectedCategoryFilter)) {
+        sel.value = selectedCategoryFilter;
+      } else {
+        sel.value = catNames[0] || "";
+      }
+    }
+    function renderCategoryFilterMenu() {
+      const menu = $("catFilterMenu");
+      const heading = $("sectionTitleHeading");
+      if (!menu || !heading) return;
+      const cats = loadCategories();
+      const catNames = cats.map(c => c.name);
+      if (!cats.length) {
+        selectedCategoryFilter = "";
+        heading.textContent = "قائمة الموظفين والأرصدة";
+        menu.innerHTML = `<div class="muted" style="padding:10px 13px;">لا توجد تصنيفات بعد.</div>`;
+        return;
+      }
+      if (!selectedCategoryFilter || !catNames.includes(selectedCategoryFilter)) {
+        selectedCategoryFilter = cats[0].name;
+      }
+      heading.textContent = selectedCategoryFilter;
+      const items = cats.map(c => {
+        const count = employeesSnapshot.filter(e => String(e.category || "").trim() === c.name).length;
+        const activeCls = selectedCategoryFilter === c.name ? "active" : "";
+        return `<button type="button" class="${activeCls}" onclick="selectCategoryFilter('${escapeHtml(c.name).replace(/'/g, "&#39;")}')"><span>${escapeHtml(c.name)} <small class="muted">(${c.kind === "party" ? "مورد/عميل" : "موظف"})</small></span><span>${count}</span></button>`;
+      });
+      menu.innerHTML = items.join("");
+    }
+    window.selectCategoryFilter = function(catName) {
+      const cats = loadCategories();
+      const catNames = cats.map(c => c.name);
+      const target = String(catName || "").trim();
+      if (target && catNames.includes(target)) {
+        selectedCategoryFilter = target;
+      } else if (cats.length) {
+        selectedCategoryFilter = cats[0].name;
+      } else {
+        selectedCategoryFilter = "";
+      }
+      const menu = $("catFilterMenu");
+      if (menu) menu.classList.remove("open");
+      const btn = $("catFilterBtn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      renderAll();
+    };
+    $("catFilterBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderCategoryFilterMenu();
+      const menu = $("catFilterMenu");
+      const willOpen = !menu.classList.contains("open");
+      closeAllDropdownsExcept(willOpen ? menu : null);
+      const isOpen = menu.classList.toggle("open", willOpen);
+      $("catFilterBtn").setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    $("openAddEmpBtn").addEventListener("click", () => {
+      $("dropdownMenu").classList.remove("open");
+      $("insertSubmenuList").classList.remove("open");
+      $("insertSubmenuArrow").textContent = "▾";
+      $("empEntityType").value = "employee";
+      $("empStartDate").value = new Date().toISOString().slice(0, 10);
+      $("empSalaryMode").value = "fixed";
+      $("empSalary").value = "";
+      toggleEmpEntityType();
+      if ($("empTxMode")) $("empTxMode").value = "cash";
+      populateEmployeeCategorySelect();
+      openModal("addEmpModal");
+    });
+
+    $("openAddCategoryBtn").addEventListener("click", () => {
+      $("dropdownMenu").classList.remove("open");
+      $("insertSubmenuList").classList.remove("open");
+      $("insertSubmenuArrow").textContent = "▾";
+      $("categoryNameInput").value = "";
+      renderCategoriesList();
+      openModal("addCategoryModal");
+      setTimeout(() => $("categoryNameInput").focus(), 50);
+    });
+
+    $("addCategoryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("categoryNameInput").value.trim();
+      const kind = ($("categoryKindInput") ? $("categoryKindInput").value : "employee") === "party" ? "party" : "employee";
+      if (!name) return;
+      const cats = loadCategories();
+      const exists = cats.some(c => c.name === name);
+      if (exists) {
+        alert("هذا التصنيف موجود بالفعل.");
+        return;
+      }
+      cats.push({ name, kind });
+      saveCategories(cats);
+      $("categoryNameInput").value = "";
+      renderCategoriesList();
+    });
+
+    $("openSyncBtn").addEventListener("click", () => {
+      $("scriptUrlInput").value = getScriptUrl();
+      openModal("syncModal");
+    });
+
+    $("pushNowBtn").addEventListener("click", () => pushSnapshotToCloud());
+
+    $("saveSyncUrlBtn").addEventListener("click", () => {
+      const val = $("scriptUrlInput").value.trim();
+      localStorage.setItem(STORAGE_KEY_URL, val);
+      closeModal("syncModal");
+      pullSnapshotFromCloud();
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-close");
+        closeModal(id);
+        if (id === "archiveModal") currentArchiveEmpId = null;
+      });
+    });
+
+        function parseSettlementFields(st) {
+      const note = String(st && st.note || "");
+      let startDate = st && st.startDate ? String(st.startDate) : "";
+      let endDateLabel = st && st.endDateLabel ? String(st.endDateLabel) : "";
+      let daysCount = typeof st.daysCount === "number" ? st.daysCount : null;
+      let accruedSalary = typeof st.accruedSalary === "number" ? st.accruedSalary : null;
+      let txNet = typeof st.txNet === "number" ? st.txNet : null;
+
+      if (!startDate) {
+        const m = note.match(/من تاريخ\s+([\d\-\/]+)\s+إلى/);
+        if (m) startDate = m[1].trim();
+      }
+      if (!endDateLabel) {
+        const m = note.match(/إلى تاريخ\s+([^\s]+)\s+بإجمالي/);
+        if (m) endDateLabel = m[1].trim();
+      }
+      if (daysCount === null) {
+        const m = note.match(/بإجمالي عدد أيام\s+(\d+)\s+يوم/);
+        if (m) daysCount = Number(m[1]);
+      }
+      if (accruedSalary === null) {
+        const m = note.match(/بقيمة\s+([\d\.]+)/);
+        if (m) accruedSalary = Number(m[1]);
+      }
+      if (txNet === null) {
+        const m = note.match(/والواصل نقدًا\s+(سحب|إيداع)\s+([\d\.]+)/);
+        if (m) {
+          txNet = m[1] === "سحب" ? -Number(m[2]) : Number(m[2]);
+        } else {
+          const m0 = note.match(/والواصل نقدًا\s+([\d\.]+)/);
+          if (m0) txNet = Number(m0[1]);
+        }
+      }
+
+      const oldAmount = Number(st && st.amount) || 0;
+      const accruedVal = accruedSalary !== null ? accruedSalary : 0;
+      const txNetVal = txNet !== null ? txNet : 0;
+      const openingBalance = typeof st.openingBalance === "number"
+        ? st.openingBalance
+        : (oldAmount - accruedVal - txNetVal);
+
+      return {
+        startDate,
+        endDateLabel: normalizeDateTextToEn(endDateLabel || formatDateEn(new Date())),
+        daysCount: daysCount !== null ? daysCount : 0,
+        accruedSalary: accruedVal,
+        txNet: txNetVal,
+        openingBalance
+      };
+    }
+
+    function updateEditSettlementPreview() {
+      const empId = $("editSettlementEmpId").value;
+      const stId = $("editSettlementId").value;
+      const emp = employeesSnapshot.find(e => e.id === empId);
+      const st = emp && (emp.settlements || []).find(s => s.id === stId);
+      if (!st) return;
+
+      const parsed = parseSettlementFields(st);
+      const accrued = Number($("editSettlementAccrued").value) || 0;
+      const cashType = $("editSettlementCashType").value;
+      const cashAmt = Math.max(0, Number($("editSettlementCashAmount").value) || 0);
+      const txNet = cashType === "debit" ? -cashAmt : cashAmt;
+      const newNet = parsed.openingBalance + accrued + txNet;
+      const info = formatBalanceWithStatus(newNet);
+      $("editSettlementPreviewNet").value = info.text;
+    }
+
+    window.deleteSettlement = function(employeeId, settlementId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      const st = (emp.settlements || []).find(s => s.id === settlementId);
+      if (!st) return;
+
+      requestSecurityConfirm({
+        title: "تأمين حذف تسوية",
+        desc: `أنت على وشك حذف هذه التسوية من مخزن التسويات للموظف ${emp.name}.`,
+        confirmLabel: "تأكيد الحذف",
+        onConfirm: () => {
+          const oldAmount = Number(st.amount) || 0;
+          const next = employeesSnapshot.map(item => {
+            if (item.id !== employeeId) return item;
+            const nextSettlements = (item.settlements || []).filter(s => s.id !== settlementId);
+            const nextOpening = (Number(item.openingBalance) || 0) - oldAmount;
+            return {
+              ...item,
+              settlements: nextSettlements,
+              openingBalance: nextOpening,
+              balance: calcBalance(item.archive, item)
+            };
+          });
+          commitSnapshot(next, true);
+        }
+      });
+    };
+
+    window.openEditSettlement = function(employeeId, settlementId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      const st = (emp.settlements || []).find(s => s.id === settlementId);
+      if (!st) return;
+
+      const parsed = parseSettlementFields(st);
+      $("editSettlementEmpId").value = employeeId;
+      $("editSettlementId").value = settlementId;
+      $("editSettlementTitle").textContent = `تعديل التسوية: ${emp.name}`;
+      $("editSettlementStartDate").value = parsed.startDate || "";
+      $("editSettlementDays").value = parsed.daysCount;
+      $("editSettlementAccrued").value = parsed.accruedSalary.toFixed(2);
+      if (parsed.txNet < 0) {
+        $("editSettlementCashType").value = "debit";
+        $("editSettlementCashAmount").value = Math.abs(parsed.txNet).toFixed(2);
+      } else {
+        $("editSettlementCashType").value = "credit";
+        $("editSettlementCashAmount").value = Math.abs(parsed.txNet).toFixed(2);
+      }
+      $("editSettlementMeta").textContent = `سيتم تحديث نص التسوية والموقف المالي وفرق الرصيد تلقائياً عند الحفظ.`;
+      updateEditSettlementPreview();
+      openModal("editSettlementModal");
+    };
+
+    ["editSettlementAccrued", "editSettlementCashType", "editSettlementCashAmount"].forEach(id => {
+      $(id).addEventListener("input", updateEditSettlementPreview);
+      $(id).addEventListener("change", updateEditSettlementPreview);
+    });
+
+    $("editSettlementForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empId = $("editSettlementEmpId").value;
+      const stId = $("editSettlementId").value;
+      const emp = employeesSnapshot.find(item => item.id === empId);
+      if (!emp) return;
+      const stIndex = (emp.settlements || []).findIndex(s => s.id === stId);
+      if (stIndex === -1) return;
+
+      const oldSt = emp.settlements[stIndex];
+      const parsed = parseSettlementFields(oldSt);
+      const startDate = $("editSettlementStartDate").value || parsed.startDate || "-";
+      const daysCount = Math.max(0, Number($("editSettlementDays").value) || 0);
+      const accruedSalary = Number($("editSettlementAccrued").value) || 0;
+      const cashType = $("editSettlementCashType").value;
+      const cashAmt = Math.max(0, Number($("editSettlementCashAmount").value) || 0);
+      const txNet = cashType === "debit" ? -cashAmt : cashAmt;
+      const oldAmount = Number(oldSt.amount) || 0;
+      const newNet = parsed.openingBalance + accruedSalary + txNet;
+      const delta = newNet - oldAmount;
+
+      const cashLabel = txNet < 0 ? `سحب ${Math.abs(txNet).toFixed(2)}` : (txNet > 0 ? `إيداع ${Math.abs(txNet).toFixed(2)}` : `0.00`);
+      const absNet = Math.abs(newNet).toFixed(2);
+      const positionText = newNet < 0 ? `عليه ${absNet}` : (newNet > 0 ? `له ${absNet}` : `متزن ${absNet}`);
+      const newNote = `تسوية مالية من تاريخ ${startDate} إلى تاريخ ${parsed.endDateLabel} بإجمالي عدد أيام ${daysCount} يوم بقيمة ${accruedSalary.toFixed(2)} والواصل نقدًا ${cashLabel} والموقف المالي ${positionText}`;
+
+      const updatedSettlement = {
+        ...oldSt,
+        amount: newNet,
+        startDate,
+        daysCount,
+        accruedSalary,
+        txNet,
+        openingBalance: parsed.openingBalance,
+        note: newNote
+      };
+
+      const next = employeesSnapshot.map(item => {
+        if (item.id !== empId) return item;
+        const nextSettlements = [...(item.settlements || [])];
+        nextSettlements[stIndex] = updatedSettlement;
+
+        // إذا كانت هناك تسويات أحدث، نحدّث رصيدها الافتتاحي وقيمتها تلقائياً
+        for (let i = stIndex - 1; i >= 0; i--) {
+          const cur = nextSettlements[i];
+          const cp = parseSettlementFields(cur);
+          const curNewOpen = cp.openingBalance + delta;
+          const curNewNet = (Number(cur.amount) || 0) + delta;
+          const curCashLabel = cp.txNet < 0 ? `سحب ${Math.abs(cp.txNet).toFixed(2)}` : (cp.txNet > 0 ? `إيداع ${Math.abs(cp.txNet).toFixed(2)}` : `0.00`);
+          const curAbsNet = Math.abs(curNewNet).toFixed(2);
+          const curPos = curNewNet < 0 ? `عليه ${curAbsNet}` : (curNewNet > 0 ? `له ${curAbsNet}` : `متزن ${curAbsNet}`);
+          nextSettlements[i] = {
+            ...cur,
+            amount: curNewNet,
+            openingBalance: curNewOpen,
+            note: `تسوية مالية من تاريخ ${cp.startDate || "-"} إلى تاريخ ${cp.endDateLabel} بإجمالي عدد أيام ${cp.daysCount} يوم بقيمة ${cp.accruedSalary.toFixed(2)} والواصل نقدًا ${curCashLabel} والموقف المالي ${curPos}`
+          };
+        }
+
+        const nextOpening = (Number(item.openingBalance) || 0) + delta;
+        return {
+          ...item,
+          settlements: nextSettlements,
+          openingBalance: nextOpening,
+          balance: calcBalance(item.archive, item)
+        };
+      });
+
+      closeModal("editSettlementModal");
+      commitSnapshot(next, true);
+    });
+
+    window.openEditSalary = function(employeeId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      $("editSalaryEmpId").value = emp.id;
+      $("editSalaryTitle").textContent = `تعديل قيمة الراتب: ${emp.name}`;
+      const sal = Number(emp.salary || 0);
+      const daily = sal / 30;
+      const days = calcDaysBetween(emp.startDate);
+      const accrued = daily * days;
+      $("editSalaryInput").value = sal.toFixed(2);
+      $("editSalaryMeta").textContent = `اليومية (÷30): ${daily.toFixed(2)} | الأيام المحتسبة: ${days} يوم | المستحق حتى الآن: ${accrued.toFixed(2)}`;
+      openModal("editSalaryModal");
+    };
+
+    function toggleEmpSalaryInput() {
+      const modeEl = $("empSalaryMode");
+      const wrapEl = $("empSalaryWrap");
+      const inputEl = $("empSalary");
+      if (!modeEl || !wrapEl || !inputEl) return;
+      const isNone = modeEl.value === "none";
+      wrapEl.style.display = isNone ? "none" : "";
+      inputEl.disabled = isNone;
+      if (isNone) inputEl.value = "";
+    }
+    $("empSalaryMode").addEventListener("change", toggleEmpSalaryInput);
+
+    $("editSalaryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empId = $("editSalaryEmpId").value;
+      const nextSalary = Math.max(0, Number($("editSalaryInput").value) || 0);
+      const next = employeesSnapshot.map(emp => emp.id === empId ? { ...emp, salaryMode: "fixed", salary: nextSalary } : emp);
+      closeModal("editSalaryModal");
+      commitSnapshot(next, true);
+    });
+
+    window.openEditName = function(employeeId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      $("editNameEmpId").value = emp.id;
+      $("editNameTitle").textContent = `تعديل الاسم: ${emp.name}`;
+      $("editNameInput").value = emp.name || "";
+      $("editNameMeta").textContent = `الاسم الحالي: ${emp.name || "-"}`;
+      openModal("editNameModal");
+      setTimeout(() => $("editNameInput").focus(), 50);
+    };
+
+    $("editNameForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empId = $("editNameEmpId").value;
+      const nextName = $("editNameInput").value.trim();
+      if (!nextName) return;
+      const next = employeesSnapshot.map(item => item.id === empId ? { ...item, name: nextName } : item);
+      closeModal("editNameModal");
+      commitSnapshot(next, true);
+    });
+
+    window.openEditTxMode = function(employeeId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      $("editTxModeEmpId").value = emp.id;
+      $("editTxModeTitle").textContent = `تعديل نظام المعاملات: ${emp.name}`;
+      $("editTxModeEntityType").value = emp.entityType === "party" ? "party" : "employee";
+      $("editTxModeSelect").value = usesTradeTxLabels(emp) ? "trade" : "cash";
+      $("editTxModeMeta").textContent = `النظام الحالي: ${usesTradeTxLabels(emp) ? "مشتريات ومدفوعات" : "سحب وإيداع"}`;
+      openModal("editTxModeModal");
+    };
+
+    $("editTxModeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empId = $("editTxModeEmpId").value;
+      const nextEntityType = $("editTxModeEntityType").value === "party" ? "party" : "employee";
+      const nextTxMode = $("editTxModeSelect").value === "trade" ? "trade" : "cash";
+      const next = employeesSnapshot.map(item => {
+        if (item.id !== empId) return item;
+        const updated = {
+          ...item,
+          entityType: nextEntityType,
+          txMode: nextTxMode,
+          salaryMode: nextEntityType === "party" ? "none" : (item.salaryMode || "fixed"),
+          salary: nextEntityType === "party" ? 0 : (Number(item.salary) || 0)
+        };
+        return {
+          ...updated,
+          balance: calcBalance(updated.archive, updated)
+        };
+      });
+      closeModal("editTxModeModal");
+      commitSnapshot(next, true);
+    });
+
+    window.openEditEmpCategory = function(employeeId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      const empKind = isPartyEntity(emp) ? "party" : "employee";
+      const cats = loadCategories().filter(c => c.kind === empKind);
+      const sel = $("editEmpCategorySelect");
+      sel.innerHTML = `<option value="">-- اختر تصنيفاً --</option>` + cats.map(c =>
+        `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`
+      ).join("");
+      const catNames = cats.map(c => c.name);
+      sel.value = catNames.includes(emp.category) ? emp.category : (catNames[0] || "");
+      $("editEmpCategoryEmpId").value = emp.id;
+      $("editEmpCategoryTitle").textContent = `تعديل التصنيف: ${emp.name}`;
+      $("editEmpCategoryMeta").textContent = `نوع الحساب: ${categoryKindLabel(empKind)} | التصنيف الحالي: ${emp.category || "غير محدد"}`;
+      openModal("editEmpCategoryModal");
+    };
+
+    $("editEmpCategoryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empId = $("editEmpCategoryEmpId").value;
+      const emp = employeesSnapshot.find(item => item.id === empId);
+      if (!emp) return;
+      const nextCategory = ($("editEmpCategorySelect").value || "").trim();
+      if (!nextCategory) {
+        alert("لا يمكن ترك الاسم بدون تصنيف. يجب اختيار تصنيف مناسب.");
+        return;
+      }
+      const catMeta = getCategoryMeta(nextCategory);
+      const empKind = isPartyEntity(emp) ? "party" : "employee";
+      if (!catMeta || catMeta.kind !== empKind) {
+        alert(`لا يمكن نقل "${emp.name}" إلى تصنيف غير مطابق لنوع الحساب (${categoryKindLabel(empKind)}).`);
+        return;
+      }
+      const next = employeesSnapshot.map(item =>
+        item.id === empId ? { ...item, category: nextCategory } : item
+      );
+      closeModal("editEmpCategoryModal");
+      selectedCategoryFilter = nextCategory;
+      commitSnapshot(next, true);
+    });
+
+    window.openEditStartDate = function(employeeId) {
+      const emp = employeesSnapshot.find(e => e.id === employeeId);
+      if (!emp) return;
+      $("editStartDateEmpId").value = emp.id;
+      $("editStartDateTitle").textContent = `تعديل تاريخ بداية المدة: ${emp.name}`;
+      $("editStartDateInput").value = emp.startDate || new Date().toISOString().slice(0, 10);
+      const days = calcDaysBetween(emp.startDate);
+      const accrued = getAccruedSalary(emp);
+      $("editStartDateMeta").textContent = `التاريخ الحالي: ${emp.startDate || "-"} | الأيام المحتسبة: ${days} يوم | المستحق: ${accrued.toFixed(2)}`;
+      openModal("editStartDateModal");
+    };
+
+    $("editStartDateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empId = $("editStartDateEmpId").value;
+      const nextStartDate = $("editStartDateInput").value;
+      if (!nextStartDate) return;
+      const emp = employeesSnapshot.find(item => item.id === empId);
+
+      requestSecurityConfirm({
+        title: "تأمين تعديل بداية المدة",
+        desc: `تأكيد تغيير تاريخ بداية المدة للموظف ${emp ? emp.name : ""} من (${emp && emp.startDate ? emp.startDate : "غير محدد"}) إلى (${nextStartDate}).`,
+        confirmLabel: "تأكيد التعديل",
+        onConfirm: () => {
+          const next = employeesSnapshot.map(item => {
+            if (item.id !== empId) return item;
+            const mat = materializeOpeningBalanceTx(item, new Date().toLocaleString("ar-EG"));
+            return {
+              ...item,
+              startDate: nextStartDate,
+              archive: mat.archive,
+              openingBalance: mat.openingBalance,
+              balance: calcBalance(mat.archive, item)
+            };
+          });
+          closeModal("editStartDateModal");
+          commitSnapshot(next, true);
+        }
+      });
+    });
+
+    function toggleEmpEntityType() {
+      const entityType = $("empEntityType") ? $("empEntityType").value : "employee";
+      const isParty = entityType === "party";
+      const startWrap = $("empStartDateWrap");
+      const startInput = $("empStartDate");
+      const modeWrap = $("empSalaryModeWrap");
+      if (startWrap) startWrap.style.display = isParty ? "none" : "";
+      if (startInput) {
+        startInput.required = !isParty;
+        if (isParty) startInput.value = "";
+      }
+      if (modeWrap) modeWrap.style.display = isParty ? "none" : "";
+      if (isParty) {
+        $("empSalaryMode").value = "none";
+        if ($("empTxMode")) $("empTxMode").value = "trade";
+      } else {
+        if ($("empTxMode")) $("empTxMode").value = "cash";
+      }
+      populateEmployeeCategorySelect();
+      toggleEmpSalaryInput();
+    }
+    $("empEntityType").addEventListener("change", toggleEmpEntityType);
+
+    $("addEmpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entityType = ($("empEntityType") ? $("empEntityType").value : "employee") === "party" ? "party" : "employee";
+      const name = $("empName").value.trim();
+      const startDate = entityType === "party" ? "" : $("empStartDate").value;
+      const salaryMode = entityType === "party"
+        ? "none"
+        : (($("empSalaryMode") ? $("empSalaryMode").value : "fixed") === "none" ? "none" : "fixed");
+      const salary = salaryMode === "none" ? 0 : Math.max(0, Number($("empSalary").value) || 0);
+      const category = ($("empCategory") ? $("empCategory").value : "").trim();
+      if (!name) return;
+      if (!category) {
+        alert("لا يمكن إضافة اسم خارج تصنيف. يرجى اختيار أو إنشاء تصنيف مناسب أولاً.");
+        return;
+      }
+      const catMeta = getCategoryMeta(category);
+      if (!catMeta) {
+        alert("التصنيف المحدد غير موجود. يرجى اختيار تصنيف صحيح.");
+        return;
+      }
+      if (catMeta.kind !== entityType) {
+        alert(`لا يمكن إضافة "${entityType === "employee" ? "موظف" : "مورد أو عميل"}" داخل تصنيف "${categoryKindLabel(catMeta.kind)}".`);
+        return;
+      }
+
+      const txMode = ($("empTxMode") ? $("empTxMode").value : (entityType === "party" ? "trade" : "cash")) === "trade" ? "trade" : "cash";
+      const newId = uid();
+      const next = [
+        ...employeesSnapshot,
+        { id: newId, entityType, txMode, name, category, startDate, salaryMode, salary, openingBalance: 0, archive: [], settlements: [], balance: 0 }
+      ];
+      if (category) {
+        selectedCategoryFilter = category;
+      } else if (selectedCategoryFilter) {
+        const hasInSelected = next.some(e => String(e.category || "").trim() === selectedCategoryFilter);
+        if (!hasInSelected) selectedCategoryFilter = "";
+      }
+      $("addEmpForm").reset();
+      closeModal("addEmpModal");
+      commitSnapshot(next, true);
+      if ($("txEmployee")) {
+        $("txEmployee").value = newId;
+        syncTxTypeOptionsForSelectedEntity();
+      }
+      const txCardEl = $("txCard");
+      if (txCardEl && !txCardEl.classList.contains("open")) {
+        txCardEl.classList.add("open");
+        if ($("txToggleBtn")) $("txToggleBtn").setAttribute("aria-expanded", "true");
+      }
+    });
+
+    function syncTxTypeOptionsForSelectedEntity() {
+      const sel = $("txEmployee");
+      const typeSel = $("txType");
+      if (!sel || !typeSel) return;
+      const prevType = typeSel.value || "debit";
+      const emp = employeesSnapshot.find(e => e.id === sel.value);
+      const isParty = usesTradeTxLabels(emp);
+      if (isParty) {
+        typeSel.innerHTML = `
+          <option value="debit">مشتريات (-)</option>
+          <option value="credit">مدفوعات (+)</option>
+        `;
+      } else {
+        typeSel.innerHTML = `
+          <option value="debit">سحب (-)</option>
+          <option value="credit">إيداع (+)</option>
+        `;
+      }
+      typeSel.value = (prevType === "credit") ? "credit" : "debit";
+    }
+
+    $("txEmployee").addEventListener("change", syncTxTypeOptionsForSelectedEntity);
+
+    $("txForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const empId = $("txEmployee").value;
+      const type = $("txType").value;
+      const amount = Number($("txAmount").value);
+      const note = $("txNote").value.trim();
+      if (!empId || !amount || amount <= 0) return;
+
+      const tx = {
+        id: uid(),
+        date: new Date().toLocaleString("ar-EG"),
+        type,
+        amount,
+        note
+      };
+
+      const next = employeesSnapshot.map(emp => {
+        if (emp.id !== empId) return emp;
+        const mat = materializeOpeningBalanceTx(emp, tx.date);
+        const nextArchive = [tx, ...mat.archive];
+        return {
+          ...emp,
+          archive: nextArchive,
+          openingBalance: mat.openingBalance,
+          balance: calcBalance(nextArchive, emp)
+        };
+      });
+
+      const targetEmp = next.find(e => e.id === empId);
+      if (targetEmp && targetEmp.category) {
+        selectedCategoryFilter = String(targetEmp.category).trim();
+      }
+      $("txType").value = "debit";
+      $("txAmount").value = "";
+      $("txNote").value = "";
+      commitSnapshot(next, true);
+      if ($("txEmployee")) {
+        $("txEmployee").value = empId;
+        syncTxTypeOptionsForSelectedEntity();
+      }
+    });
+
+    $("txToggleBtn").addEventListener("click", () => {
+      const card = $("txCard");
+      const isOpen = card.classList.toggle("open");
+      $("txToggleBtn").setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen) syncTxTypeOptionsForSelectedEntity();
+    });
+
+
+    const STORAGE_KEY_THEME = "xmart_app_theme_v1";
+    const APP_THEMES = [
+      {
+        id: "orange",
+        name: "برتقالي شمس (افتراضي)",
+        tag: "دافئ وحيوي",
+        bg: "#fff8f2",
+        card: "#ffffff",
+        ink: "#111827",
+        muted: "#6b7280",
+        brand: "#ea580c",
+        brandDark: "#c2410c",
+        border: "#fed7aa",
+        headerBg: "linear-gradient(135deg, #431407 0%, #9a3412 52%, #c2410c 100%)",
+        headerBorder: "rgba(253, 186, 116, 0.35)",
+        headerShadow: "0 6px 22px rgba(124, 45, 18, 0.25)",
+        txBg: "linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #9a3412 100%)",
+        txBorder: "rgba(253, 186, 116, 0.45)",
+        thBg: "#ffedd5",
+        thInk: "#7c2d12",
+        cellBorder: "#ffedd5",
+        softBg: "#fff7ed",
+        softInk: "#431407",
+        localBg: "rgba(67, 20, 7, 0.72)",
+        localInk: "#ffedd5",
+        localBorder: "rgba(253, 186, 116, 0.5)"
+      },
+      {
+        id: "teal",
+        name: "زمردي كلاسيكي",
+        tag: "هادئ واحترافي",
+        bg: "#f3f6f9",
+        card: "#ffffff",
+        ink: "#111827",
+        muted: "#6b7280",
+        brand: "#0f766e",
+        brandDark: "#115e59",
+        border: "#cbd5e1",
+        headerBg: "linear-gradient(135deg, #0b2e2d 0%, #0f4c49 52%, #134e4a 100%)",
+        headerBorder: "rgba(94, 234, 212, 0.25)",
+        headerShadow: "0 6px 22px rgba(11, 46, 45, 0.24)",
+        txBg: "linear-gradient(135deg, #0e3d3c 0%, #125854 55%, #0f4c49 100%)",
+        txBorder: "rgba(94, 234, 212, 0.35)",
+        thBg: "#e6fffa",
+        thInk: "#115e59",
+        cellBorder: "#e2e8f0",
+        softBg: "#f1f5f9",
+        softInk: "#111827",
+        localBg: "rgba(6, 20, 20, 0.72)",
+        localInk: "#e2e8f0",
+        localBorder: "rgba(148, 163, 184, 0.45)"
+      },
+      {
+        id: "royal_blue",
+        name: "أزرق ملكي",
+        tag: "واضح ومؤسسي",
+        bg: "#f4f7fb",
+        card: "#ffffff",
+        ink: "#0f172a",
+        muted: "#64748b",
+        brand: "#2563eb",
+        brandDark: "#1d4ed8",
+        border: "#bfdbfe",
+        headerBg: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #1d4ed8 100%)",
+        headerBorder: "rgba(147, 197, 253, 0.35)",
+        headerShadow: "0 6px 22px rgba(30, 58, 138, 0.25)",
+        txBg: "linear-gradient(135deg, #172554 0%, #1e40af 55%, #1d4ed8 100%)",
+        txBorder: "rgba(147, 197, 253, 0.4)",
+        thBg: "#dbeafe",
+        thInk: "#1e3a8a",
+        cellBorder: "#e0e7ff",
+        softBg: "#eff6ff",
+        softInk: "#1e3a8a",
+        localBg: "rgba(23, 37, 84, 0.75)",
+        localInk: "#dbeafe",
+        localBorder: "rgba(147, 197, 253, 0.45)"
+      },
+      {
+        id: "emerald",
+        name: "أخضر زمرد",
+        tag: "مريح للعين",
+        bg: "#f3faf6",
+        card: "#ffffff",
+        ink: "#111827",
+        muted: "#4b5563",
+        brand: "#059669",
+        brandDark: "#047857",
+        border: "#a7f3d0",
+        headerBg: "linear-gradient(135deg, #064e3b 0%, #047857 52%, #059669 100%)",
+        headerBorder: "rgba(167, 243, 208, 0.35)",
+        headerShadow: "0 6px 22px rgba(6, 78, 59, 0.24)",
+        txBg: "linear-gradient(135deg, #064e3b 0%, #065f46 55%, #047857 100%)",
+        txBorder: "rgba(167, 243, 208, 0.4)",
+        thBg: "#d1fae5",
+        thInk: "#065f46",
+        cellBorder: "#dcfce7",
+        softBg: "#ecfdf5",
+        softInk: "#064e3b",
+        localBg: "rgba(6, 78, 59, 0.75)",
+        localInk: "#d1fae5",
+        localBorder: "rgba(167, 243, 208, 0.45)"
+      },
+      {
+        id: "plum",
+        name: "بنفسجي ملكي",
+        tag: "عصري ومميز",
+        bg: "#faf5ff",
+        card: "#ffffff",
+        ink: "#1e1b4b",
+        muted: "#6b7280",
+        brand: "#7c3aed",
+        brandDark: "#6d28d9",
+        border: "#ddd6fe",
+        headerBg: "linear-gradient(135deg, #2e1065 0%, #5b21b6 52%, #6d28d9 100%)",
+        headerBorder: "rgba(221, 214, 254, 0.35)",
+        headerShadow: "0 6px 22px rgba(76, 29, 149, 0.25)",
+        txBg: "linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #6d28d9 100%)",
+        txBorder: "rgba(221, 214, 254, 0.4)",
+        thBg: "#ede9fe",
+        thInk: "#4c1d95",
+        cellBorder: "#f3e8ff",
+        softBg: "#f5f3ff",
+        softInk: "#3b0764",
+        localBg: "rgba(46, 16, 101, 0.75)",
+        localInk: "#ede9fe",
+        localBorder: "rgba(221, 214, 254, 0.45)"
+      },
+      {
+        id: "crimson",
+        name: "عنابي فاخر",
+        tag: "جريء وواضح",
+        bg: "#fff5f5",
+        card: "#ffffff",
+        ink: "#1f2937",
+        muted: "#6b7280",
+        brand: "#be123c",
+        brandDark: "#9f1239",
+        border: "#fecdd3",
+        headerBg: "linear-gradient(135deg, #4c0519 0%, #881337 52%, #9f1239 100%)",
+        headerBorder: "rgba(254, 205, 211, 0.35)",
+        headerShadow: "0 6px 22px rgba(136, 19, 55, 0.25)",
+        txBg: "linear-gradient(135deg, #4c0519 0%, #881337 55%, #9f1239 100%)",
+        txBorder: "rgba(254, 205, 211, 0.4)",
+        thBg: "#ffe4e6",
+        thInk: "#881337",
+        cellBorder: "#fecdd3",
+        softBg: "#fff1f2",
+        softInk: "#4c0519",
+        localBg: "rgba(76, 5, 25, 0.75)",
+        localInk: "#ffe4e6",
+        localBorder: "rgba(254, 205, 211, 0.45)"
+      },
+      {
+        id: "gold_sand",
+        name: "ذهبي رملي",
+        tag: "كلاسيكي دافئ",
+        bg: "#fdfbf5",
+        card: "#ffffff",
+        ink: "#1c1917",
+        muted: "#57534e",
+        brand: "#b45309",
+        brandDark: "#92400e",
+        border: "#fde68a",
+        headerBg: "linear-gradient(135deg, #451a03 0%, #78350f 52%, #92400e 100%)",
+        headerBorder: "rgba(253, 230, 138, 0.35)",
+        headerShadow: "0 6px 22px rgba(120, 53, 15, 0.24)",
+        txBg: "linear-gradient(135deg, #451a03 0%, #78350f 55%, #92400e 100%)",
+        txBorder: "rgba(253, 230, 138, 0.4)",
+        thBg: "#fef3c7",
+        thInk: "#78350f",
+        cellBorder: "#fde68a",
+        softBg: "#fffbeb",
+        softInk: "#451a03",
+        localBg: "rgba(69, 26, 3, 0.75)",
+        localInk: "#fef3c7",
+        localBorder: "rgba(253, 230, 138, 0.45)"
+      },
+      {
+        id: "slate_dark",
+        name: "رمادي ليلي",
+        tag: "داكن متوازن",
+        bg: "#0f172a",
+        card: "#1e293b",
+        ink: "#f8fafc",
+        muted: "#cbd5e1",
+        brand: "#f59e0b",
+        brandDark: "#d97706",
+        border: "#334155",
+        headerBg: "linear-gradient(135deg, #020617 0%, #0f172a 52%, #1e293b 100%)",
+        headerBorder: "rgba(251, 191, 36, 0.35)",
+        headerShadow: "0 6px 22px rgba(2, 6, 23, 0.45)",
+        txBg: "linear-gradient(135deg, #1e293b 0%, #334155 55%, #1e293b 100%)",
+        txBorder: "rgba(251, 191, 36, 0.35)",
+        thBg: "#334155",
+        thInk: "#fde68a",
+        cellBorder: "#334155",
+        softBg: "#334155",
+        softInk: "#f8fafc",
+        localBg: "rgba(15, 23, 42, 0.85)",
+        localInk: "#fde68a",
+        localBorder: "rgba(251, 191, 36, 0.45)"
+      },
+      {
+        id: "cyan_tech",
+        name: "سماوي تقني",
+        tag: "نقي وحديث",
+        bg: "#f0f9ff",
+        card: "#ffffff",
+        ink: "#0f172a",
+        muted: "#475569",
+        brand: "#0284c7",
+        brandDark: "#0369a1",
+        border: "#bae6fd",
+        headerBg: "linear-gradient(135deg, #082f49 0%, #0369a1 52%, #0284c7 100%)",
+        headerBorder: "rgba(186, 230, 253, 0.35)",
+        headerShadow: "0 6px 22px rgba(3, 105, 161, 0.25)",
+        txBg: "linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0284c7 100%)",
+        txBorder: "rgba(186, 230, 253, 0.4)",
+        thBg: "#e0f2fe",
+        thInk: "#0369a1",
+        cellBorder: "#e0f2fe",
+        softBg: "#f0f9ff",
+        softInk: "#082f49",
+        localBg: "rgba(8, 47, 73, 0.75)",
+        localInk: "#e0f2fe",
+        localBorder: "rgba(186, 230, 253, 0.45)"
+      },
+      {
+        id: "olive_earth",
+        name: "زيتوني ترابي",
+        tag: "طبيعي هادئ",
+        bg: "#f7f8f3",
+        card: "#ffffff",
+        ink: "#1a2e05",
+        muted: "#4d7c0f",
+        brand: "#4d7c0f",
+        brandDark: "#3f6212",
+        border: "#d9f99d",
+        headerBg: "linear-gradient(135deg, #1a2e05 0%, #365314 52%, #3f6212 100%)",
+        headerBorder: "rgba(217, 249, 157, 0.35)",
+        headerShadow: "0 6px 22px rgba(26, 46, 5, 0.25)",
+        txBg: "linear-gradient(135deg, #1a2e05 0%, #365314 55%, #3f6212 100%)",
+        txBorder: "rgba(217, 249, 157, 0.4)",
+        thBg: "#ecfccb",
+        thInk: "#365314",
+        cellBorder: "#ecfccb",
+        softBg: "#f7fee7",
+        softInk: "#1a2e05",
+        localBg: "rgba(26, 46, 5, 0.75)",
+        localInk: "#ecfccb",
+        localBorder: "rgba(217, 249, 157, 0.45)"
+      }
+    ];
+
+    function applyTheme(themeId) {
+      const t = APP_THEMES.find(item => item.id === themeId) || APP_THEMES[0];
+      const root = document.documentElement;
+      root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--card", t.card);
+      root.style.setProperty("--ink", t.ink);
+      root.style.setProperty("--muted", t.muted);
+      root.style.setProperty("--brand", t.brand);
+      root.style.setProperty("--brand-dark", t.brandDark);
+      root.style.setProperty("--border", t.border);
+
+      const header = document.querySelector("header");
+      if (header) {
+        header.style.background = t.headerBg;
+        header.style.borderBottomColor = t.headerBorder;
+        header.style.boxShadow = t.headerShadow;
+      }
+
+      const txCard = $("txCard");
+      if (txCard) {
+        txCard.style.background = t.txBg;
+        txCard.style.borderColor = t.txBorder;
+      }
+
+      document.querySelectorAll("th").forEach(th => {
+        th.style.background = t.thBg;
+        th.style.color = t.thInk;
+      });
+      document.querySelectorAll("th, td").forEach(cell => {
+        cell.style.borderLeftColor = t.cellBorder;
+      });
+      document.querySelectorAll(".btn-soft").forEach(btn => {
+        btn.style.background = t.softBg;
+        btn.style.color = t.softInk;
+      });
+
+      const localPill = document.querySelector(".sync-pill.local");
+      if (localPill) {
+        localPill.style.background = t.localBg;
+        localPill.style.color = t.localInk;
+        localPill.style.borderColor = t.localBorder;
+      }
+
+      localStorage.setItem(STORAGE_KEY_THEME, t.id);
+      renderThemeGrid(t.id);
+    }
+
+    function renderThemeGrid(activeId) {
+      const grid = $("themeGrid");
+      if (!grid) return;
+      grid.innerHTML = APP_THEMES.map(t => `
+        <button type="button" class="theme-option ${t.id === activeId ? "active" : ""}" onclick="selectAppTheme('${t.id}')">
+          <div class="theme-swatches">
+            <span class="theme-swatch" style="background:${t.brand};"></span>
+            <span class="theme-swatch" style="background:${t.brandDark};"></span>
+            <span class="theme-swatch" style="background:${t.bg};"></span>
+          </div>
+          <div class="theme-name">${escapeHtml(t.name)}</div>
+          <div class="theme-tag">${escapeHtml(t.tag)}</div>
+        </button>
+      `).join("");
+    }
+
+    window.selectAppTheme = function(themeId) {
+      applyTheme(themeId);
+      closeModal("themeModal");
+    };
+
+    $("openThemeBtn").addEventListener("click", () => {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || "orange";
+      renderThemeGrid(savedTheme);
+      openModal("themeModal");
+    });
+
+    const _origRenderAll = renderAll;
+    renderAll = function() {
+      _origRenderAll();
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || "orange";
+      applyTheme(savedTheme);
+    };
+
+    applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || "orange");
+
+    const partyEvalDropdownEl = $("partyEvalDropdown");
+    const exportShareDropdownEl = $("exportShareDropdown");
+    function positionExportShareMenu() {
+      if (!exportShareDropdownEl || !exportShareDropdownEl.open) return;
+      const summary = exportShareDropdownEl.querySelector("summary.export-share-trigger");
+      const menu = exportShareDropdownEl.querySelector(".export-share-menu");
+      if (!summary || !menu) return;
+      const rect = summary.getBoundingClientRect();
+      const menuHeight = menu.offsetHeight || 160;
+      const top = Math.min(window.innerHeight - menuHeight - 12, Math.max(12, rect.bottom + 8));
+      menu.style.top = top + "px";
+      menu.style.left = "50%";
+      menu.style.transform = "translateX(-50%)";
+    }
+    if (partyEvalDropdownEl && exportShareDropdownEl) {
+      partyEvalDropdownEl.addEventListener("toggle", () => {
+        if (partyEvalDropdownEl.open) {
+          closeAllDropdownsExcept(partyEvalDropdownEl);
+          exportShareDropdownEl.open = false;
+        }
+      });
+      exportShareDropdownEl.addEventListener("toggle", () => {
+        if (exportShareDropdownEl.open) {
+          closeAllDropdownsExcept(exportShareDropdownEl);
+          partyEvalDropdownEl.open = false;
+          requestAnimationFrame(positionExportShareMenu);
+        }
+      });
+      window.addEventListener("resize", positionExportShareMenu);
+      window.addEventListener("scroll", positionExportShareMenu, true);
+    }
+
+    // تنظيف آلي لمرة واحدة فقط عند أول تشغيل لضمان بداية نظيفة بدون أي بيانات مسبقة
+    (function runFreshFirstStartOnce() {
+      const GUARD_KEY = "tam_fresh_init_v1";
+      try {
+        if (!localStorage.getItem(GUARD_KEY)) {
+          [
+            STORAGE_KEY_SNAPSHOT,
+            STORAGE_KEY_CATEGORIES,
+            STORAGE_KEY_PENDING_PUSH,
+            STORAGE_KEY_UPDATED,
+            STORAGE_KEY_URL
+          ].forEach((k) => {
+            if (k) localStorage.removeItem(k);
+          });
+          localStorage.setItem(GUARD_KEY, "1");
+        }
+      } catch (e) {}
+    })();
+
+    loadLocalSnapshot();
+    renderAll();
+    if (hasPendingPush && navigator.onLine !== false) {
+      pushSnapshotToCloud();
+    } else {
+      pullSnapshotFromCloud();
+    }
+
+    window.addEventListener("online", () => {
+      if (hasPendingPush) {
+        pushSnapshotToCloud();
+      } else {
+        pullSnapshotFromCloud();
+      }
+    });
+
+    setInterval(() => {
+      if (document.visibilityState === "visible" && !isSyncing) {
+        if (hasPendingPush && navigator.onLine !== false) {
+          pushSnapshotToCloud();
+        } else {
+          pullSnapshotFromCloud();
+        }
+      }
+    }, 15000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        if (hasPendingPush && navigator.onLine !== false) {
+          pushSnapshotToCloud();
+        } else {
+          pullSnapshotFromCloud();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
